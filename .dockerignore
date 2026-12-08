@@ -1,0 +1,4 @@
+# Application files and local secrets are supplied at runtime.
+**
+!Dockerfile
+!.dockerignore

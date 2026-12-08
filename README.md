@@ -35,7 +35,29 @@ php artisan admin:create --name="Jane Admin" --email=jane@example.com --password
 - Node.js 22+ and npm
 - MySQL 8+ (or MariaDB 10.6+)
 
-## Setup
+## Local Docker setup
+
+Keep this checkout beside `lyceum-uz.local`. From the `lyceum-uz.local` directory, run:
+
+```bash
+./setup.sh
+docker compose build hybrid-learning
+docker compose up -d --wait hybrid-learning
+docker compose up -d --no-deps nginx
+```
+
+Startup creates the app's `hybrid_learning` database in the shared MySQL container, applies migrations, and builds frontend assets. Add `127.0.0.1 learn.lyceum-uz.local` to your hosts file and trust the Lyceum CA (`nginx/certs/ca.crt`) if you have yet to install it. Open <https://learn.lyceum-uz.local>.
+
+Run Artisan commands from the same directory:
+
+```bash
+docker compose exec --user www-data hybrid-learning php artisan admin:create
+docker compose exec --user www-data hybrid-learning php artisan test
+```
+
+Docker-specific Laravel settings live in `lyceum-uz.local/env/hybrid-learning.env`. See the Lyceum README for the full stack and certificate setup.
+
+## Setup without Docker
 
 ```bash
 composer install

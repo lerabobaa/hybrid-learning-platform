@@ -30,6 +30,7 @@ Route::middleware('guest:web')->group(function () {
 Route::middleware('auth:web')->group(function () {
     Route::get('/dashboard', Student\Dashboard::class)->name('dashboard');
     Route::get('/subjects/{subject}', [StudentSubjectController::class, 'show'])->name('subjects.show');
+    Route::get('/subjects/{subject}/progress', [StudentSubjectController::class, 'progress'])->name('subjects.progress');
     Route::post('/subjects/{subject}/enroll', [StudentSubjectController::class, 'enroll'])->name('subjects.enroll');
     Route::post('/subjects/{subject}/plan/reset', [StudentSubjectController::class, 'resetPlan'])->name('subjects.plan.reset');
     foreach ([PlanItemType::Theory, PlanItemType::Practice] as $type) {

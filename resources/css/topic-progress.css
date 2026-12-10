@@ -1,0 +1,251 @@
+@layer components {
+    .topic-progress {
+        display: grid;
+        gap: 1.25rem;
+    }
+
+    .topic-progress-back {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        min-height: 2.75rem;
+        color: #3d4350;
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .topic-progress-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        border: 1px solid var(--plan-border);
+        border-radius: 1.1rem;
+        padding: 1.5rem 1.75rem;
+        background-color: #fff;
+        background-image: linear-gradient(to right, #3037510a 1px, transparent 1px), linear-gradient(to bottom, #3037510a 1px, transparent 1px);
+        background-size: 21px 21px;
+    }
+
+    .topic-progress-header > div > p {
+        color: var(--plan-muted);
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .topic-progress-header h1 {
+        margin-block: .2rem .5rem;
+        font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+        overflow-wrap: anywhere;
+    }
+
+    .topic-progress-plan-link {
+        color: var(--plan-ink);
+        font-size: .875rem;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+    .topic-progress-total {
+        --ring: var(--plan-ink);
+        display: grid;
+        grid-template-columns: 4.75rem minmax(0, 1fr);
+        align-items: center;
+        gap: .75rem 1rem;
+        min-width: min(100%, 19rem);
+        border: 1px solid var(--plan-border);
+        border-radius: 1rem;
+        padding: .85rem 1.1rem;
+        background: #fff;
+    }
+
+    .topic-progress-total[data-state='done'] { --ring: var(--color-done); }
+
+    .topic-progress-total svg { width: 4.75rem; height: 4.75rem; }
+
+    .topic-progress-ring-track,
+    .topic-progress-ring-value {
+        fill: none;
+        stroke-width: 10;
+    }
+
+    .topic-progress-ring-track { stroke: var(--plan-track); }
+
+    .topic-progress-ring-value {
+        stroke: var(--ring);
+        stroke-linecap: round;
+    }
+
+    .topic-progress-total text {
+        fill: var(--color-text);
+        font: 700 22px var(--font-heading);
+    }
+
+    .topic-progress-total h2 {
+        color: var(--plan-muted);
+        font-family: var(--font-sans);
+        font-size: .8125rem;
+        font-weight: 500;
+    }
+
+    .topic-progress-total-count {
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .topic-progress-chip {
+        justify-self: start;
+        border-radius: 999px;
+        padding: .2rem .6rem;
+        background: var(--color-ink-soft);
+        color: var(--plan-ink);
+        font-size: .75rem;
+        font-weight: 650;
+    }
+
+    .topic-progress-total[data-state='done'] .topic-progress-chip { background: #e5f3eb; color: #1a674e; }
+
+    .topic-progress-total[data-state='idle'] .topic-progress-chip { background: #eceef2; color: var(--plan-muted); }
+
+    .topic-progress-bar {
+        grid-column: 1 / -1;
+        height: .45rem;
+    }
+
+    .topic-progress-card {
+        display: grid;
+        gap: 1rem;
+        padding: 1.35rem;
+    }
+
+    .topic-progress-card h2,
+    .topic-learning h2 {
+        font-size: 1.25rem;
+    }
+
+    .topic-progress-lead {
+        margin-top: -.6rem;
+        color: var(--plan-muted);
+        font-size: .8125rem;
+    }
+
+    .topic-skills {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .topic-skill {
+        --skill-surface: #eceef2;
+        --skill-ink: #8a909c;
+        display: grid;
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3rem;
+        align-items: center;
+        gap: .4rem 1rem;
+    }
+
+    .topic-skill[data-skill-level='excellent'] { --skill-surface: #e5f3eb; --skill-ink: #1a674e; }
+    .topic-skill[data-skill-level='good'] { --skill-surface: #fff4ce; --skill-ink: #a07a0c; }
+    .topic-skill[data-skill-level='fair'] { --skill-surface: #ffeadb; --skill-ink: #b45a26; }
+    .topic-skill[data-skill-level='low'] { --skill-surface: #fae8e7; --skill-ink: #a03234; }
+
+    .topic-skill-name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .topic-skill-note {
+        color: var(--plan-muted);
+        font-size: .8125rem;
+    }
+
+    .topic-skill-bar {
+        width: 100%;
+        height: .5rem;
+        overflow: hidden;
+        border: 0;
+        border-radius: 999px;
+        background-color: var(--plan-track);
+        appearance: none;
+    }
+
+    .topic-skill-bar::-webkit-progress-bar { background-color: var(--plan-track); border-radius: 999px; }
+    .topic-skill-bar::-webkit-progress-value { background-color: var(--skill-ink); border-radius: 999px; }
+    .topic-skill-bar::-moz-progress-bar { background-color: var(--skill-ink); border-radius: 999px; }
+
+    .topic-skill-percent {
+        justify-self: end;
+        border-radius: .4rem;
+        padding: .1rem .36rem;
+        background: var(--skill-surface);
+        color: var(--skill-ink);
+        font-size: .875rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 750;
+    }
+
+    .topic-skill[data-skill-level='good'] .topic-skill-percent { color: #735709; }
+    .topic-skill[data-skill-level='fair'] .topic-skill-percent { color: #8b431c; }
+    .topic-skill[data-skill-level='none'] .topic-skill-percent { color: var(--plan-muted); }
+
+    .topic-learning {
+        display: grid;
+        gap: .75rem;
+    }
+
+    .topic-learning-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+        gap: .9rem;
+    }
+
+    .topic-learning-card {
+        border: 1px solid var(--plan-border);
+        border-radius: 1rem;
+        padding: 1rem;
+        background: #fff;
+        box-shadow: 0 1px 2px #1618210a;
+    }
+
+    .topic-learning-card[data-attention] {
+        border-color: #e8c4bc;
+        background: #fdf7f6;
+    }
+
+    .topic-learning-card h3 {
+        color: var(--plan-muted);
+        font-family: var(--font-sans);
+        font-size: .8125rem;
+        font-weight: 500;
+    }
+
+    .topic-learning-value {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .topic-learning-card[data-attention] .topic-learning-value { color: var(--color-error); }
+
+    .topic-learning-note {
+        font-size: .8125rem;
+        line-height: 1.45;
+    }
+
+    .topic-progress-empty-title { font-size: 1.5rem; }
+
+    @media (max-width: 40rem) {
+        .topic-progress-header { padding: 1.1rem; }
+
+        .topic-progress-total { width: 100%; }
+
+        .topic-skill { grid-template-columns: minmax(0, 1fr) auto; }
+
+        .topic-skill-bar { grid-column: 1 / -1; grid-row: 2; }
+
+        .topic-learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+}

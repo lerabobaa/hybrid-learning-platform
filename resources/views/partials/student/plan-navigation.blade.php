@@ -3,13 +3,12 @@
     $otherTopics = $plan->topics->whereNotIn('id', $featuredTopics->pluck('id'));
     $planUrl = route('subjects.show', $activeSubject);
     $onPlan = request()->routeIs('subjects.show');
+    $progressUrl = route('subjects.progress', [$activeSubject, 'topic' => $activeTopicId ?? null]);
 @endphp
 
 <nav class="my-plan-menu" aria-label="Теми предмета">
     <x-nav-link :href="$planUrl" :active="$onPlan" icon="plan">План</x-nav-link>
-    <a href="{{ $onPlan ? '#weekly-progress' : $planUrl.'#weekly-progress' }}" class="nav-item">
-        <x-icon name="chart" /> Прогрес
-    </a>
+    <x-nav-link :href="$progressUrl" :active="request()->routeIs('subjects.progress')" icon="chart">Прогрес</x-nav-link>
 
     @if ($featuredTopics->isNotEmpty())
         <div class="my-plan-menu-topics">

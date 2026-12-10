@@ -29,7 +29,7 @@
             <section class="my-plan-card my-plan-topic" aria-labelledby="my-plan-topic-title">
                 <div class="my-plan-card-line">
                     <p>Тема {{ $plan->topicNumbers[$topic->id] }} з {{ $plan->topics->count() }}</p>
-                    <a href="#topic-steps">Прогрес теми</a>
+                    <a href="{{ route('subjects.progress', [$subject, 'topic' => $topic->id]) }}" wire:navigate>Прогрес теми</a>
                 </div>
                 <h2 id="my-plan-topic-title">{{ $topic->topic->title }}</h2>
                 @if ($required > 0)

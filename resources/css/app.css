@@ -3,6 +3,7 @@
 @import './test.css';
 @import './practice.css';
 @import './theory.css';
+@import './topic-progress.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';

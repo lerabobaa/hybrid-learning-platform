@@ -8,6 +8,7 @@ use App\Models\Subject;
 use App\Support\StudentPlan;
 use App\Support\StudentPlanActivity;
 use App\Support\StudentTests;
+use App\Support\TopicProgress;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +36,22 @@ class SubjectController extends Controller
         ])->get();
 
         return view('student.subject', compact('subject', 'enrollment', 'previewTopics'));
+    }
+
+    public function progress(Request $request, Subject $subject): View|RedirectResponse
+    {
+        $enrollment = $request->user()->subjectEnrollments()->where('subject_id', $subject->id)->first();
+        if (! $enrollment) {
+            return to_route('subjects.show', $subject);
+        }
+
+        StudentTests::finishExpired($enrollment);
+        $plan = new StudentPlan($enrollment);
+        $topic = $plan->topics->firstWhere('id', $request->integer('topic')) ?? $plan->currentTopic();
+        $activity = new StudentPlanActivity($enrollment);
+        $progress = $topic ? new TopicProgress($topic) : null;
+
+        return view('student.progress', compact('subject', 'enrollment', 'plan', 'topic', 'activity', 'progress'));
     }
 
     public function enroll(Request $request, Subject $subject): RedirectResponse

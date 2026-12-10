@@ -1,0 +1,22 @@
+:root { font: 16px/1.5 Inter, system-ui, sans-serif; color: #18191f; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[data-activity-root] { display: flow-root; padding: 4px; }
+form { display: grid; gap: .75rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea, button, .practice-choice {
+    min-height: 2.85rem;
+    padding: .55rem .8rem;
+    border: 1px solid #dedfe3;
+    border-radius: .75rem;
+    background: white;
+}
+button, .practice-choice { cursor: pointer; font-weight: 650; }
+button[type='submit'], .practice-submit { justify-self: start; padding-inline: 1.2rem; background: #41419c; color: white; }
+button:disabled { cursor: default; opacity: .65; }
+:focus-visible { outline: 2px solid #41419c; outline-offset: 2px; }
+.practice-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.practice-choice { display: grid; min-height: 3.75rem; place-items: center; text-align: center; }
+.practice-choice:has(input:checked), .practice-choice[aria-pressed='true'] { border-color: #41419c; background: #eeeeff; }
+[hidden] { display: none !important; }
+@media (max-width: 22rem) { .practice-choices { grid-template-columns: minmax(0, 1fr); } }

@@ -8,7 +8,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::guest')]
-#[Title('Log in')]
+#[Title('Вхід')]
 class Login extends Component
 {
     use AttemptsLogin;

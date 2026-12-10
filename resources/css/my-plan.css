@@ -1,0 +1,478 @@
+@layer components {
+    [data-student-plan] {
+        --plan-ink: #2c40aa;
+        --plan-muted: #545a66;
+        --plan-border: #e2e3e8;
+        --plan-track: #e9eaf0;
+        --plan-surface: #fff;
+        background: #f3f4f6;
+        color: #18191e;
+    }
+
+    .my-plan-header,
+    .my-plan-card {
+        border: 1px solid var(--plan-border);
+        border-radius: 1rem;
+        background-color: var(--plan-surface);
+    }
+
+    .my-plan-header {
+        padding: 1.35rem 1.6rem;
+        background-image: linear-gradient(to right, #3037510a 1px, transparent 1px), linear-gradient(to bottom, #3037510a 1px, transparent 1px);
+        background-size: 21px 21px;
+    }
+
+    .my-plan-header > p {
+        color: var(--plan-muted);
+        font-size: .875rem;
+        margin-bottom: .25rem;
+    }
+
+    .my-plan-title,
+    .my-plan-card-line,
+    .my-plan-upcoming {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .5rem 1rem;
+    }
+
+    .my-plan-title {
+        align-items: center;
+    }
+
+    .my-plan-title h1,
+    .my-plan-card h2,
+    [data-student-plan] .workspace-sidebar .font-heading {
+        font-family: var(--font-sans);
+    }
+
+    .my-plan-title h1 {
+        font-size: clamp(1.8rem, 3.2vw, 2.125rem);
+        font-weight: 800;
+        letter-spacing: -.035em;
+    }
+
+    .my-plan-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    .my-plan-pill {
+        border-radius: 999px;
+        padding: .35rem .75rem;
+        border: 1px solid var(--plan-border);
+        background: #fff;
+        font-size: .75rem;
+        line-height: 1.2;
+        font-weight: 700;
+        color: #383e4c;
+    }
+
+    .my-plan-streak {
+        border-color: transparent;
+        background: #e5f3ea;
+        color: #1a674e;
+    }
+
+    .my-plan-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 1.3rem;
+    }
+
+    .my-plan-card {
+        box-shadow: 0 1px 2px #1618210a;
+    }
+
+    .my-plan-topic,
+    .my-plan-summary-card {
+        padding: 1.1rem;
+    }
+
+    .my-plan-card-line,
+    .my-plan-meta,
+    .my-plan-upcoming > span {
+        color: var(--plan-muted);
+        font-size: .75rem;
+        line-height: 1.5;
+    }
+
+    .my-plan-card-line:first-child {
+        font-weight: 700;
+    }
+
+    .my-plan-card-line a {
+        color: var(--plan-ink);
+        text-decoration: underline;
+    }
+
+    .my-plan-topic h2 {
+        margin-block: .45rem .75rem;
+        font-size: 1.35rem;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .my-plan-topic .plan-progress {
+        height: .45rem;
+        margin-bottom: .55rem;
+    }
+
+    [data-student-plan] .plan-progress,
+    [data-student-plan] .plan-progress::-webkit-progress-bar {
+        background-color: var(--plan-track);
+    }
+
+    [data-student-plan] .plan-progress::-webkit-progress-value {
+        background-color: var(--plan-ink);
+    }
+
+    [data-student-plan] .plan-progress::-moz-progress-bar {
+        background-color: var(--plan-ink);
+    }
+
+    [data-student-plan] .plan-progress-complete::-webkit-progress-value {
+        background-color: #21835f;
+    }
+
+    [data-student-plan] .plan-progress-complete::-moz-progress-bar {
+        background-color: #21835f;
+    }
+
+    .my-plan-steps {
+        overflow: hidden;
+        margin-top: .85rem;
+        scroll-margin-top: 1rem;
+    }
+
+    .my-plan-step {
+        display: grid;
+        grid-template-columns: 1.65rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .45rem 1.5rem;
+        min-height: 4.3rem;
+        padding: .8rem 1.1rem;
+        border-inline-start: 3px solid transparent;
+    }
+
+    .my-plan-step + .my-plan-step {
+        border-top: 1px solid #ececf0;
+    }
+
+    .my-plan-step-current {
+        min-height: 5.85rem;
+        border-inline-start-color: var(--plan-ink);
+        background: #f5f6fc;
+    }
+
+    .my-plan-step-icon {
+        display: grid;
+        place-items: center;
+        width: 1.65rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #e9ebfa;
+        color: var(--plan-ink);
+        font-size: .75rem;
+        font-weight: 700;
+    }
+
+    .my-plan-step-icon svg {
+        width: .9rem;
+        height: .9rem;
+    }
+
+    .my-plan-step-number {
+        border: 2px solid var(--plan-ink);
+        background: transparent;
+    }
+
+    .my-plan-step-done {
+        background: #e5f3eb;
+        color: #1a674e;
+    }
+
+    .my-plan-step[data-practice-result='excellent'] {
+        --result-surface: #e5f3eb;
+        --result-ink: #1a674e;
+    }
+
+    .my-plan-step[data-practice-result='good'] {
+        --result-surface: #fff4ce;
+        --result-ink: #735709;
+    }
+
+    .my-plan-step[data-practice-result='fair'] {
+        --result-surface: #ffeadb;
+        --result-ink: #8b431c;
+    }
+
+    .my-plan-step[data-practice-result='low'] {
+        --result-surface: #fae8e7;
+        --result-ink: #a03234;
+    }
+
+    .my-plan-step[data-practice-result] .my-plan-step-icon,
+    .my-plan-practice-score {
+        background: var(--result-surface);
+        color: var(--result-ink);
+    }
+
+    .my-plan-practice-summary,
+    .my-plan-practice-result {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+    }
+
+    .my-plan-practice-summary {
+        gap: .2rem .7rem;
+        margin-top: .25rem;
+    }
+
+    .my-plan-practice-result {
+        gap: .2rem .45rem;
+        color: var(--result-ink);
+        font-size: .75rem;
+        font-weight: 650;
+        line-height: 1.4;
+    }
+
+    .my-plan-practice-score {
+        border-radius: .4rem;
+        padding: .1rem .36rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 750;
+    }
+
+    .my-plan-step-title {
+        display: block;
+        font-weight: 700;
+        font-size: .875rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    a.my-plan-step-title:hover,
+    .my-plan-upcoming a:hover {
+        color: var(--plan-ink);
+        text-decoration: underline;
+    }
+
+    .my-plan-step-title + .my-plan-meta {
+        margin-top: .2rem;
+    }
+
+    .my-plan-now {
+        color: var(--plan-ink);
+        text-transform: uppercase;
+        font-size: .675rem;
+        font-weight: 800;
+        margin-bottom: .2rem;
+    }
+
+    .my-plan-continue {
+        background-color: var(--plan-ink);
+    }
+
+    .my-plan-step-end {
+        color: var(--plan-muted);
+        font-size: .75rem;
+        text-align: end;
+    }
+
+    .my-plan-steps .my-plan-step-end button[aria-haspopup] {
+        min-height: 2rem;
+        padding: .3rem .65rem;
+        font-size: .75rem;
+    }
+
+    .my-plan-summary {
+        display: grid;
+        align-content: start;
+        gap: .85rem;
+    }
+
+    .my-plan-summary-card {
+        scroll-margin-top: 1rem;
+    }
+
+    .my-plan-summary-card > h2 {
+        font-size: .9rem;
+        font-weight: 800;
+        margin-bottom: .9rem;
+    }
+
+    .my-plan-week {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: .35rem;
+        margin-bottom: .7rem;
+    }
+
+    .my-plan-week li {
+        display: grid;
+        gap: .25rem;
+        color: var(--plan-muted);
+        text-align: center;
+        font-size: .7rem;
+    }
+
+    .my-plan-day {
+        height: 1.65rem;
+        border-radius: .4rem;
+        background: var(--plan-track);
+    }
+
+    [aria-current='date'] .my-plan-day {
+        outline: 1px dashed #777f92;
+        outline-offset: -1px;
+    }
+
+    .my-plan-day[data-activity='1'] { background: #cdd5fc; }
+    .my-plan-day[data-activity='2'] { background: #9aa9ec; }
+    .my-plan-day[data-activity='3'] { background: #6378d3; }
+    .my-plan-day[data-activity='4'] { background: var(--plan-ink); }
+
+    .my-plan-upcoming {
+        font-size: .8rem;
+    }
+
+    .my-plan-upcoming + .my-plan-upcoming {
+        margin-top: .65rem;
+    }
+
+    .my-plan-upcoming a {
+        flex: 1 1 7rem;
+        overflow-wrap: anywhere;
+    }
+
+    .my-plan-menu {
+        display: grid;
+        gap: .2rem;
+    }
+
+    [data-student-plan] .nav-item[aria-current] {
+        color: var(--plan-ink);
+        background: #e8ebfa;
+    }
+
+    .my-plan-menu-topics {
+        margin-top: 1rem;
+        padding-inline: .5rem;
+    }
+
+    .my-plan-menu-label,
+    .my-plan-menu-more,
+    .my-plan-menu-reset,
+    .my-plan-profile-detail {
+        color: var(--plan-muted);
+        font-size: .72rem;
+    }
+
+    .my-plan-menu-label {
+        margin-bottom: .45rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .my-plan-menu-more {
+        padding-block: .4rem;
+        cursor: pointer;
+    }
+
+    .my-plan-topic-link {
+        display: block;
+        border-radius: .3rem;
+        padding-block: .25rem;
+    }
+
+    .my-plan-topic-link:hover,
+    .my-plan-topic-link[aria-current] {
+        color: var(--plan-ink);
+    }
+
+    .my-plan-topic-link .plan-progress {
+        height: .225rem;
+    }
+
+    .my-plan-topic-link .text-sm {
+        font-size: .8rem;
+        font-weight: 500;
+    }
+
+    .my-plan-topic-link[aria-current] .text-sm {
+        font-weight: 700;
+    }
+
+    .my-plan-menu-reset {
+        cursor: pointer;
+        width: fit-content;
+        margin: .25rem .5rem;
+        padding-block: .25rem;
+        color: var(--color-error);
+        text-align: start;
+    }
+
+    .my-plan-menu-reset:hover { text-decoration: underline; }
+
+    .my-plan-account,
+    .my-plan-profile {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+    }
+
+    .my-plan-account {
+        justify-content: space-between;
+        padding-inline: .35rem;
+    }
+
+    .my-plan-profile {
+        min-width: 0;
+        font-size: .8rem;
+    }
+
+    .my-plan-profile-detail {
+        display: block;
+        margin-top: .1rem;
+    }
+
+    .my-plan-avatar {
+        display: grid;
+        flex: 0 0 1.9rem;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: #e8ebfa;
+        color: var(--plan-ink);
+        font-weight: 700;
+    }
+
+    .my-plan-logout {
+        color: var(--plan-muted);
+        cursor: pointer;
+        padding: .3rem;
+    }
+
+    .my-plan-logout svg { width: .9rem; height: .9rem; }
+
+    @media (min-width: 48rem) {
+        [data-student-plan] { grid-template-columns: 12.9rem minmax(0, 1fr); }
+        [data-student-plan] .workspace-content { max-width: 94rem; padding: 1.65rem clamp(1.5rem, 3.15vw, 3.5rem) 2rem; }
+    }
+
+    @media (min-width: 65rem) {
+        .my-plan-grid { grid-template-columns: minmax(0, 1.875fr) minmax(0, 1fr); }
+    }
+
+    @media (max-width: 34rem) {
+        .my-plan-header { padding: 1rem; }
+        .my-plan-step { grid-template-columns: 1.65rem minmax(0, 1fr); gap: .4rem .75rem; }
+        .my-plan-step-icon { align-self: start; }
+        .my-plan-continue, .my-plan-step-end { grid-column: 2; justify-self: start; }
+    }
+}

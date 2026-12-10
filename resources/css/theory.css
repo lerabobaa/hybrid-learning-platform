@@ -1,0 +1,181 @@
+@layer components {
+    .theory-page {
+        max-width: 74rem;
+        margin-inline: auto;
+    }
+
+    .theory-breadcrumbs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: .35rem 1rem;
+        margin-bottom: 1.15rem;
+        color: var(--plan-muted);
+        font-size: .8125rem;
+    }
+
+    .theory-breadcrumbs ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .3rem .45rem;
+    }
+
+    .theory-breadcrumbs li + li::before {
+        content: '/';
+        margin-inline-end: .45rem;
+        color: var(--plan-muted);
+    }
+
+    .theory-breadcrumbs a {
+        color: var(--plan-ink);
+        font-weight: 650;
+        text-decoration: underline;
+    }
+
+    .theory-breadcrumbs [aria-current] { color: var(--color-text); }
+
+    .theory-layout {
+        display: grid;
+        align-items: start;
+        gap: 1.4rem;
+    }
+
+    .theory-lesson {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .theory-heading { margin-bottom: 1.2rem; }
+
+    .theory-heading p {
+        margin-bottom: .45rem;
+        color: var(--plan-ink);
+        font-size: .875rem;
+        font-weight: 700;
+    }
+
+    .theory-heading h1 {
+        font-family: var(--font-sans);
+        font-weight: 800;
+        letter-spacing: -.035em;
+    }
+
+    .theory-step-title { margin-bottom: .75rem; }
+
+    .theory-lesson .theory-content {
+        overflow-x: auto;
+        line-height: 1.65;
+    }
+
+    .theory-footer,
+    .theory-rail {
+        display: grid;
+        align-content: start;
+        gap: .85rem;
+    }
+
+    .theory-footer { margin-top: 1.2rem; }
+
+    .theory-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .65rem;
+    }
+
+    .theory-completed {
+        display: flex;
+        align-items: center;
+        gap: .35rem;
+        color: var(--color-done);
+        font-size: .875rem;
+        font-weight: 650;
+    }
+
+    .theory-card {
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid var(--plan-border);
+        border-radius: 1rem;
+        background-color: var(--plan-surface);
+        overflow-wrap: anywhere;
+        font-size: .875rem;
+        line-height: 1.5;
+    }
+
+    .theory-card h2 {
+        margin-bottom: .6rem;
+        font: 750 .875rem/1.35 var(--font-sans);
+    }
+
+    .theory-outline, .theory-upcoming ol {
+        display: grid;
+        gap: .5rem;
+    }
+
+    .theory-outline li {
+        display: grid;
+        grid-template-columns: 1rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: .5rem;
+        color: var(--plan-muted);
+    }
+
+    .theory-outline a:hover { text-decoration: underline; }
+
+    .theory-outline [data-status='current'] {
+        color: var(--plan-ink);
+        font-weight: 700;
+    }
+
+    .theory-outline [data-status='done'] { color: var(--color-text); }
+
+    .theory-outline-dot,
+    .theory-outline-check {
+        align-self: start;
+        justify-self: center;
+        width: .88rem;
+        height: .88rem;
+        margin-top: .2rem;
+    }
+
+    .theory-outline-dot {
+        border: 1px solid var(--plan-border);
+        border-radius: 50%;
+    }
+
+    .theory-outline [data-status='current'] .theory-outline-dot {
+        border: 2px solid var(--plan-ink);
+    }
+
+    .theory-outline-check { color: var(--color-done); }
+
+    .theory-recap p { white-space: pre-line; }
+
+    .theory-upcoming h2,
+    .theory-upcoming-meta {
+        color: var(--plan-muted);
+        font-size: .8rem;
+    }
+
+    .theory-upcoming li + li {
+        border-top: 1px solid var(--plan-border);
+        padding-top: .5rem;
+    }
+
+    .theory-upcoming li > :first-child { font-weight: 650; }
+
+    .theory-step-frame {
+        display: block;
+        width: 100%;
+        min-height: 4rem;
+        border: 0;
+    }
+
+    @media (min-width: 64rem) {
+        .theory-layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, 31%); }
+    }
+
+    @media (max-width: 30rem) {
+        .theory-actions { display: grid; }
+    }
+}

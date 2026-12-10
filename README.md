@@ -4,14 +4,14 @@ Laravel 13 + Livewire 4 application with two separate areas:
 
 | Area | URL | Who |
 | --- | --- | --- |
-| Student area | `/login`, `/register`, `/dashboard`, `/account` | Students sign up themselves |
-| Admin panel | `/admin/login`, `/admin`, `/admin/students`, `/admin/settings` | Administrators created from the console |
+| Student area | `/login`, `/register`, `/dashboard`, `/subjects/{subject}`, `/account` | Students sign up themselves |
+| Admin panel | `/admin/login`, `/admin`, `/admin/students`, `/admin/subjects`, `/admin/settings`, `/admin/accounts` | Administrators |
 
 ## What's included
 
 **Students**
 - Registration and login (rate limited: 5 failed attempts per email + IP per minute)
-- *My learning* page (`/dashboard`) — an empty placeholder where lessons and other content will go
+- Subject catalog (`/dashboard`) with details and enrollment. Each enrolled subject shows an empty plan with the student's start date.
 - Account page — update name/email and change password
 
 **Administrators**
@@ -19,8 +19,10 @@ Laravel 13 + Livewire 4 application with two separate areas:
   (student credentials do not work there, and vice versa)
 - Dashboard with registration stats and the latest students
 - Students list with search and pagination
-- Settings page placeholder for future platform configuration
-- **No web registration.** Admin accounts can only be created with:
+- Subject creation with a title, a short description, and an uploaded PNG, JPEG, or WebP icon up to 2 MB
+- Personal settings for editing the signed-in administrator’s name, sign-in email, and password
+- Administrator list with account creation, profile editing, and password changes
+- Create the first administrator from the console:
 
 ```bash
 php artisan admin:create
@@ -32,21 +34,27 @@ php artisan admin:create --name="Jane Admin" --email=jane@example.com --password
 
 - PHP 8.3+ with `pdo_mysql`
 - Composer
-- Node.js 22+ and npm
+- Node.js 22.12+ and npm (Node.js 24 LTS for deployment)
 - MySQL 8+ (or MariaDB 10.6+)
 
-## Local Docker setup
+## Production deployment
 
-Keep this checkout beside `lyceum-uz.local`. From the `lyceum-uz.local` directory, run:
+Follow the [Ubuntu deployment guide](docs/deploy-ubuntu.md) to add a site and PHP 8.4 pool to the existing Nginx and PHP-FPM services and configure MySQL and GitHub Actions. After setup, a push to `main` pulls the code over SSH, rebuilds the application on the server, applies migrations, and verifies the site. Deployment uses no background queue infrastructure.
+
+Run `php artisan storage:link` as the deploy user so Nginx can serve uploaded subject icons from the public disk. Make sure the Nginx worker can traverse the public storage path and read the icon files.
+
+## Docker deployment
+
+Keep this checkout beside `lyceum-uz.local`. Point `learn.whereismy.site` at the router's public IP and forward TCP ports 80 and 443 to the Docker host. On an existing stack, set `HTTP_PORT=8080` and `HTTPS_PORT=8443` in `lyceum-uz.local/.env` for the local development sites.
+
+From the `lyceum-uz.local` directory, run the setup script and start the services:
 
 ```bash
 ./setup.sh
-docker compose build hybrid-learning
-docker compose up -d --wait hybrid-learning
-docker compose up -d --no-deps nginx
+docker compose up -d --build hybrid-learning caddy
 ```
 
-Startup creates the app's `hybrid_learning` database in the shared MySQL container, applies migrations, and builds frontend assets. Add `127.0.0.1 learn.lyceum-uz.local` to your hosts file and trust the Lyceum CA (`nginx/certs/ca.crt`) if you have yet to install it. Open <https://learn.lyceum-uz.local>.
+Startup creates the app's `hybrid_learning` database in the shared MySQL container, applies migrations, and builds frontend assets. Caddy redirects HTTP to HTTPS and obtains and renews the Let's Encrypt certificate for <https://learn.whereismy.site>. Nginx serves the application behind Caddy.
 
 Run Artisan commands from the same directory:
 
@@ -55,7 +63,7 @@ docker compose exec --user www-data hybrid-learning php artisan admin:create
 docker compose exec --user www-data hybrid-learning php artisan test
 ```
 
-Docker-specific Laravel settings live in `lyceum-uz.local/env/hybrid-learning.env`. See the Lyceum README for the full stack and certificate setup.
+Docker-specific Laravel settings live in `lyceum-uz.local/env/hybrid-learning.env` and `lyceum-uz.local/compose.yaml`. See the Lyceum README for the full stack and certificate setup.
 
 ## Setup without Docker
 
@@ -66,6 +74,7 @@ php artisan key:generate
 
 # Create the database configured in .env (DB_DATABASE=hybrid_learning by default), then:
 php artisan migrate
+php artisan storage:link
 php artisan db:seed          # optional: 25 demo students (student@example.com / password)
 php artisan admin:create
 
@@ -91,8 +100,11 @@ Tests run on an in-memory SQLite database (see `phpunit.xml`) and do not need My
 app/Console/Commands/CreateAdmin.php      admin:create command
 app/Http/Controllers/Auth/LogoutController.php
 app/Livewire/Auth/                        student login + registration
-app/Livewire/Student/                     My learning (dashboard) + account pages
-app/Livewire/Admin/                       admin login, dashboard, students, settings
+app/Http/Controllers/Admin/AdminAccountController.php
+app/Http/Controllers/Admin/SubjectController.php
+app/Http/Controllers/Student/SubjectController.php
+app/Livewire/Student/                     subject catalog + account pages
+app/Livewire/Admin/                       admin login, dashboard, students
 app/Livewire/Concerns/AttemptsLogin.php   shared, rate-limited login logic
 app/Models/Admin.php                      administrator model (guard: admin)
 resources/views/layouts/                  guest, app (students) and admin layouts

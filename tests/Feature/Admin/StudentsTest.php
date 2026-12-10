@@ -27,7 +27,7 @@ class StudentsTest extends TestCase
 
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Registered students')
+            ->assertSee('Зареєстровані учні')
             ->assertSee('Recent Student');
     }
 
@@ -52,8 +52,21 @@ class StudentsTest extends TestCase
             ->assertDontSee('bob@example.com');
     }
 
+    public function test_student_list_paginates_with_localized_controls(): void
+    {
+        $oldest = User::factory()->create(['created_at' => now()->subDay()]);
+        User::factory(20)->create();
+
+        Livewire::test(Students::class)
+            ->assertSee('Наступна сторінка')
+            ->assertDontSee($oldest->email)
+            ->call('nextPage')
+            ->assertSee('Записи 21–21 з 21')
+            ->assertSee($oldest->email);
+    }
+
     public function test_settings_page_is_displayed(): void
     {
-        $this->get(route('admin.settings'))->assertOk()->assertSee('Settings');
+        $this->get(route('admin.settings'))->assertOk()->assertSee('Налаштування');
     }
 }

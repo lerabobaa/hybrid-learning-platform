@@ -1,38 +1,44 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
+<html lang="{{ app()->getLocale() }}">
 <head>
     @include('partials.head')
+    @livewireStyles
 </head>
-<body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
-    <div class="flex min-h-screen flex-col md:flex-row">
-        <aside class="flex shrink-0 flex-col bg-slate-900 text-slate-300 md:w-64">
-            <div class="flex h-16 items-center gap-2 px-6 font-semibold text-white">
-                <x-logo class="size-7" />
-                <span>{{ config('app.name') }}</span>
-                <span class="ml-auto rounded bg-indigo-500/20 px-1.5 py-0.5 text-xs font-medium text-indigo-300">Admin</span>
+<body>
+    <div class="min-h-dvh md:grid md:grid-cols-[13.5rem_minmax(0,1fr)]">
+        <aside class="flex flex-col gap-3 border-b border-line bg-white px-4 py-3 md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-r md:border-b-0 md:py-5">
+            <div class="flex items-center gap-2.5">
+                <x-logo />
+                <div>
+                    <div class="font-heading font-bold">Зошит</div>
+                    <p class="text-xs text-muted">Адміністрування</p>
+                </div>
             </div>
 
-            <nav class="flex gap-1 overflow-x-auto px-3 pb-3 text-sm font-medium md:flex-1 md:flex-col md:pb-0">
-                <x-admin.nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">Dashboard</x-admin.nav-link>
-                <x-admin.nav-link :href="route('admin.students')" :active="request()->routeIs('admin.students')">Students</x-admin.nav-link>
-                <x-admin.nav-link :href="route('admin.settings')" :active="request()->routeIs('admin.settings')">Settings</x-admin.nav-link>
+            <nav class="flex flex-wrap gap-1 md:mt-2 md:flex-col" aria-label="Адміністрування">
+                <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')" icon="chart">Огляд</x-nav-link>
+                <x-nav-link :href="route('admin.students')" :active="request()->routeIs('admin.students')" icon="person">Учні</x-nav-link>
+                <x-nav-link :href="route('admin.subjects')" :active="request()->routeIs('admin.subjects', 'admin.subjects.*')" icon="book">Предмети</x-nav-link>
+                <x-nav-link :href="route('admin.accounts')" :active="request()->routeIs('admin.accounts', 'admin.accounts.*')" icon="person">Адміністратори</x-nav-link>
+                <x-nav-link :href="route('admin.settings')" :active="request()->routeIs('admin.settings')" icon="settings">Налаштування</x-nav-link>
             </nav>
 
-            <div class="border-t border-slate-800 p-4 text-sm">
-                <p class="truncate font-medium text-white">{{ auth('admin')->user()->name }}</p>
-                <p class="truncate text-slate-400">{{ auth('admin')->user()->email }}</p>
-                <form method="POST" action="{{ route('admin.logout') }}" class="mt-3">
+            <div class="flex min-w-0 items-center justify-between gap-3 border-t border-line pt-3 md:mt-auto md:block">
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold">{{ auth('admin')->user()->name }}</p>
+                    <p class="truncate text-xs text-muted">{{ auth('admin')->user()->email }}</p>
+                </div>
+                <form method="POST" action="{{ route('admin.logout') }}" class="md:mt-2">
                     @csrf
-                    <button type="submit" class="text-slate-400 hover:text-white">Sign out</button>
+                    <button type="submit" class="nav-item w-full"><x-icon name="logout" /> Вийти</button>
                 </form>
             </div>
         </aside>
 
-        <main class="flex-1 px-4 py-8 sm:px-8">
-            <div class="mx-auto max-w-6xl">
-                {{ $slot }}
-            </div>
+        <main class="mx-auto w-full min-w-0 max-w-6xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+            {{ $slot }}
         </main>
     </div>
+    @livewireScripts
 </body>
 </html>

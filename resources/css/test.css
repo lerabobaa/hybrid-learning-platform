@@ -1,0 +1,214 @@
+.test-page {
+    --test-paper: #f4f5f7;
+    --test-border: #dedfe4;
+    --test-accent: #41419c;
+    --test-answered: #eaeaf8;
+    --test-flagged: #fff7df;
+    min-height: 100dvh;
+    background: var(--test-paper);
+    color: #18191f;
+}
+
+.test-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem clamp(.75rem, 2vw, 1.5rem);
+    min-height: 60px;
+    padding: .75rem clamp(1rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--test-border);
+    background: white;
+}
+
+.test-toolbar h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 700 .9375rem/1.35 var(--font-sans);
+    letter-spacing: normal;
+}
+
+.test-exit, .test-time, .test-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 650;
+}
+
+.test-exit {
+    color: #41434e;
+    font-size: .875rem;
+}
+
+.test-exit:hover { text-decoration: underline; }
+
+.test-time, .test-badge {
+    border-radius: .65rem;
+    background: #eff0f3;
+    padding: .4rem .65rem;
+}
+
+.test-badge {
+    color: #41434e;
+    font-size: .75rem;
+    padding-block: .2rem;
+}
+
+.test-time {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.test-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    width: min(65rem, calc(100% - 2rem));
+    margin: 2rem auto;
+}
+
+.test-card {
+    border: 1px solid var(--test-border);
+    border-radius: 1.125rem;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgb(24 25 31 / 3%);
+}
+
+.test-question-bar, .test-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+}
+
+.test-question-bar { margin-block-end: 1rem; }
+.test-controls { margin-block-start: 1rem; }
+
+.test-question-bar h2, .test-rail h2 {
+    font: 700 .9375rem/1.35 var(--font-sans);
+}
+
+.test-prompt {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    background-image:
+        linear-gradient(to right, rgb(31 34 50 / 5%) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(31 34 50 / 5%) 1px, transparent 1px);
+    background-size: 22px 22px;
+    overflow-wrap: anywhere;
+}
+
+.test-prompt-title { font-size: 1.125rem; font-weight: 750; }
+.test-prompt-text { margin-block-start: .85rem; }
+.test-prompt-text .katex-display { font-size: clamp(1rem, 2vw, 1.5rem); overflow-x: auto; }
+
+.test-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-block-start: 1rem;
+    min-width: 0;
+}
+
+.test-answer, .test-button, .test-flag {
+    border: 1px solid var(--test-border);
+    border-radius: .75rem;
+    background: white;
+    font-weight: 650;
+}
+
+.test-answer {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    gap: .75rem;
+    padding: .65rem .85rem;
+    cursor: pointer;
+}
+
+.test-answer:hover, .test-button:not(:disabled):hover, .test-flag:hover { border-color: var(--test-accent); }
+.test-answer:has(input:focus-visible) { outline: 2px solid var(--test-accent); outline-offset: 3px; }
+.test-answer:has(:checked) { background: var(--test-answered); border-color: var(--test-accent); }
+.test-letter {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    height: 1.75rem;
+    border-radius: 100%;
+    background: #eff0f3;
+    font-size: .75rem;
+}
+.test-answer:has(:checked) .test-letter { background: var(--test-accent); color: white; }
+
+.test-button, .test-flag {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .45rem;
+    min-height: 46px;
+    padding: .5rem 1rem;
+    font-size: .875rem;
+    cursor: pointer;
+}
+
+.test-controls .test-button { min-width: min(38%, 8.75rem); }
+.test-button:disabled { opacity: .45; cursor: default; }
+.test-primary { border-color: var(--test-accent); background: var(--test-accent); color: white; }
+.test-primary:not(:disabled):hover { background: #353582; }
+.test-finish { color: var(--test-accent); }
+.test-flag { min-height: 40px; border-radius: 999px; font-size: .8rem; color: #41434e; }
+
+.test-rail { display: grid; gap: .875rem; }
+.test-rail-card { padding: 1.1rem; }
+
+.test-map {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .375rem;
+    margin-block: .875rem .75rem;
+}
+
+.test-cell {
+    width: 100%;
+    min-height: 30px;
+    border: 1px solid var(--test-border);
+    border-radius: .55rem;
+    font-size: .75rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.test-cell:hover { border-color: var(--test-accent); }
+.test-cell[aria-current] { outline: 2px solid var(--test-accent); outline-offset: 1px; }
+.test-cell[data-answered='true'], .test-map-key i[data-answered='true'] { background: var(--test-answered); color: #303073; border-color: var(--test-answered); }
+.test-cell[data-flagged='true'], .test-map-key i[data-flagged='true'], .test-flag[aria-pressed='true'] { background: var(--test-flagged); color: #695320; border-color: #cdb970; }
+.test-map-key { display: flex; flex-wrap: wrap; gap: .4rem .75rem; font-size: .7rem; color: #53545d; }
+.test-map-key span { display: inline-flex; align-items: center; gap: .3rem; }
+.test-map-key i { width: .68rem; height: .68rem; border-radius: .2rem; border: 1px solid var(--test-border); }
+
+.test-summary {
+    width: min(36rem, calc(100% - 2rem));
+    margin: 2rem auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    display: grid;
+    gap: .75rem;
+}
+
+.test-score { font-size: 3rem; font-weight: 750; line-height: 1.1; color: var(--test-accent); }
+.test-facts { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; }
+.test-facts dt { font-size: .8rem; color: #53545d; }
+.test-facts dd { font-weight: 700; }
+
+@media (max-width: 760px) {
+    .test-grid { grid-template-columns: minmax(0, 1fr); margin-block: 1rem; gap: 1rem; }
+    .test-toolbar .test-badge { display: none; }
+}
+
+@media (max-width: 460px) {
+    .test-toolbar { display: grid; grid-template-columns: 1fr auto; }
+    .test-toolbar h1 { grid-row: 2; grid-column: 1 / -1; }
+    .test-answers { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .test-cell { min-height: 36px; }
+}

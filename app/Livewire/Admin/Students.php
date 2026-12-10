@@ -13,7 +13,7 @@ use Livewire\WithPagination;
  * Searchable, paginated list of registered students.
  */
 #[Layout('layouts::admin')]
-#[Title('Students')]
+#[Title('Учні')]
 class Students extends Component
 {
     use WithPagination;

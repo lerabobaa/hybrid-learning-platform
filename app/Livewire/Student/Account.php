@@ -11,7 +11,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Account')]
+#[Title('Акаунт')]
 class Account extends Component
 {
     public string $name = '';
@@ -57,7 +57,7 @@ class Account extends Component
 
         $user->save();
 
-        $this->profileStatus = 'Profile saved.';
+        $this->profileStatus = 'Профіль збережено.';
 
         $this->dispatch('profile-updated', name: $user->name);
     }
@@ -75,7 +75,7 @@ class Account extends Component
 
         $this->reset('current_password', 'password', 'password_confirmation');
 
-        $this->passwordStatus = 'Password updated.';
+        $this->passwordStatus = 'Пароль змінено.';
     }
 
     public function render()

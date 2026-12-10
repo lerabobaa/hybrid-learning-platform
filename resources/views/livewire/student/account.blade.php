@@ -1,43 +1,50 @@
-<div class="space-y-8">
-    <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Account</h1>
-        <p class="mt-1 text-slate-500">Student since {{ $user->created_at->format('F j, Y') }}</p>
-    </div>
-
-    <section class="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-3">
+<div class="mx-auto max-w-4xl space-y-4">
+    <header class="panel paper-grid page-heading flex flex-wrap items-center justify-between gap-3">
         <div>
-            <h2 class="font-semibold">Profile</h2>
-            <p class="mt-1 text-sm text-slate-500">Your name and the email address you log in with.</p>
+            <h1>Акаунт</h1>
+            <p class="mt-2 text-sm text-muted">Дата реєстрації · {{ $user->created_at->isoFormat('D MMMM YYYY') }}</p>
         </div>
 
-        <form wire:submit="updateProfile" class="space-y-5 md:col-span-2">
-            <x-input label="Full name" name="name" autocomplete="name" required />
-            <x-input label="Email" name="email" type="email" autocomplete="email" required />
+        <form method="POST" action="{{ route('logout') }}" class="md:hidden">
+            @csrf
+            <button type="submit" class="action action-secondary"><x-icon name="logout" /> Вийти</button>
+        </form>
+    </header>
 
-            <div class="flex items-center gap-4">
-                <x-button target="updateProfile">Save</x-button>
+    <section class="panel grid gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div>
+            <h2>Профіль</h2>
+            <p class="mt-1 text-sm text-muted">Твоє ім’я та пошта для входу.</p>
+        </div>
+
+        <form wire:submit="updateProfile" class="space-y-4">
+            <x-input label="Ім’я та прізвище" name="name" autocomplete="name" required />
+            <x-input label="Електронна пошта" name="email" type="email" autocomplete="email" required />
+
+            <div class="flex flex-wrap items-center gap-3">
+                <x-button target="updateProfile">Зберегти</x-button>
                 @if ($profileStatus)
-                    <p class="text-sm text-emerald-600" role="status">{{ $profileStatus }}</p>
+                    <p class="text-sm text-done" role="status">{{ $profileStatus }}</p>
                 @endif
             </div>
         </form>
     </section>
 
-    <section class="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-3">
+    <section class="panel grid gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div>
-            <h2 class="font-semibold">Password</h2>
-            <p class="mt-1 text-sm text-slate-500">Use a long password you don't use anywhere else.</p>
+            <h2>Пароль</h2>
+            <p class="mt-1 text-sm text-muted">Використовуй довгий пароль, якого немає в інших акаунтах.</p>
         </div>
 
-        <form wire:submit="updatePassword" class="space-y-5 md:col-span-2">
-            <x-input label="Current password" name="current_password" type="password" autocomplete="current-password" required />
-            <x-input label="New password" name="password" type="password" autocomplete="new-password" required />
-            <x-input label="Confirm new password" name="password_confirmation" type="password" autocomplete="new-password" required />
+        <form wire:submit="updatePassword" class="space-y-4">
+            <x-input label="Поточний пароль" name="current_password" type="password" autocomplete="current-password" required />
+            <x-input label="Новий пароль" name="password" type="password" autocomplete="new-password" required />
+            <x-input label="Підтвердження нового пароля" name="password_confirmation" type="password" autocomplete="new-password" required />
 
-            <div class="flex items-center gap-4">
-                <x-button target="updatePassword">Update password</x-button>
+            <div class="flex flex-wrap items-center gap-3">
+                <x-button target="updatePassword">Змінити пароль</x-button>
                 @if ($passwordStatus)
-                    <p class="text-sm text-emerald-600" role="status">{{ $passwordStatus }}</p>
+                    <p class="text-sm text-done" role="status">{{ $passwordStatus }}</p>
                 @endif
             </div>
         </form>

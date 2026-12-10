@@ -1,10 +1,378 @@
 @import 'tailwindcss';
+@import './my-plan.css';
+@import './test.css';
+@import './practice.css';
+@import './theory.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-heading: 'Commissioner', 'Inter', system-ui, sans-serif;
+    --color-paper: #f5f6f8;
+    --color-line: #e2e5ea;
+    --color-text: #181b24;
+    --color-muted: #535c6c;
+    --color-ink: #2b44b0;
+    --color-ink-dark: #22378f;
+    --color-ink-soft: #eceffc;
+    --color-done: #1e7a4c;
+    --color-done-soft: #e7f4ec;
+    --color-error: #b3402b;
+}
+
+@layer base {
+    body {
+        @apply bg-paper text-text antialiased;
+    }
+
+    h1, h2, h3 {
+        @apply font-heading font-bold;
+    }
+
+    h1 {
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.08;
+        letter-spacing: -.025em;
+    }
+
+    h2 {
+        @apply text-xl leading-tight;
+    }
+
+    h3 {
+        @apply text-base leading-snug;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .panel {
+        @apply rounded-2xl border border-line bg-white shadow-xs;
+    }
+
+    .paper-grid {
+        background-image:
+            linear-gradient(to right, rgb(43 68 176 / 5%) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(43 68 176 / 5%) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+
+    .action {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-2 text-center text-sm font-semibold leading-snug transition-colors;
+    }
+
+    .action-primary {
+        @apply bg-ink text-white;
+    }
+
+    .action-primary:not(:disabled):hover {
+        @apply bg-ink-dark;
+    }
+
+    .action-secondary {
+        @apply border-line bg-white text-text;
+    }
+
+    .action-secondary:not(:disabled):hover {
+        @apply border-ink/30 bg-ink-soft text-ink;
+    }
+
+    .action:disabled {
+        @apply cursor-default;
+    }
+
+    .field {
+        @apply block min-h-11 w-full rounded-xl border border-line bg-white px-3 py-2 text-base text-text outline-none transition placeholder:text-muted;
+    }
+
+    .field:focus {
+        @apply border-ink ring-2 ring-ink/15;
+    }
+
+    .field[aria-invalid='true'] {
+        @apply border-error;
+    }
+
+    .text-link {
+        @apply font-semibold text-ink hover:underline;
+    }
+
+    .eyebrow {
+        @apply text-sm font-medium text-muted;
+    }
+
+    .tag {
+        @apply inline-flex w-fit items-center gap-1 rounded-full bg-paper px-2.5 py-1 text-xs leading-snug font-semibold text-muted;
+    }
+
+    .tag-ink {
+        @apply bg-ink-soft text-ink;
+    }
+
+    .icon-tile {
+        @apply inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-ink-soft text-ink;
+    }
+
+    .icon-tile svg {
+        @apply size-4.5;
+    }
+
+    .nav-item {
+        @apply flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-muted hover:bg-paper hover:text-ink;
+    }
+
+    .nav-item[aria-current] {
+        @apply bg-ink-soft text-ink;
+    }
+
+    .workspace {
+        @apply min-h-dvh;
+    }
+
+    .workspace-sidebar {
+        @apply hidden;
+    }
+
+    .workspace-content {
+        @apply w-full min-w-0 px-4 pt-4 pb-8;
+        max-width: 72rem;
+        margin-inline: auto;
+    }
+
+    .workspace-mobile-header {
+        @apply flex min-h-14 items-center justify-between gap-3 border-b border-line bg-white px-4 py-2;
+    }
+
+    .page-heading {
+        @apply p-4 sm:p-6;
+    }
+
+    @media (min-width: 48rem) {
+        .workspace {
+            display: grid;
+            grid-template-columns: 13rem minmax(0, 1fr);
+        }
+
+        .workspace-sidebar {
+            @apply sticky top-0 flex h-dvh min-h-0 flex-col overflow-y-auto border-r border-line bg-white px-3 py-5;
+        }
+
+        .workspace-content {
+            @apply px-6 py-7;
+        }
+
+        .workspace-mobile-header {
+            display: none;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .workspace {
+            grid-template-columns: 13.5rem minmax(0, 1fr);
+        }
+
+        .workspace-content {
+            @apply px-8;
+        }
+    }
+}
+
+@layer components {
+    .plan-progress {
+        @apply block h-1.5 w-full overflow-hidden rounded-full bg-ink-soft;
+        appearance: none;
+    }
+
+    .plan-progress::-webkit-progress-bar {
+        @apply rounded-full bg-ink-soft;
+    }
+
+    .plan-progress::-webkit-progress-value {
+        @apply rounded-full bg-ink;
+    }
+
+    .plan-progress::-moz-progress-bar {
+        @apply rounded-full bg-ink;
+    }
+
+    .plan-progress-complete::-webkit-progress-value {
+        @apply bg-done;
+    }
+
+    .plan-progress-complete::-moz-progress-bar {
+        @apply bg-done;
+    }
+
+    .plan-dialog {
+        @apply fixed m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-white p-5 shadow-xl sm:p-6;
+    }
+
+    .plan-dialog::backdrop {
+        background-color: rgb(24 27 36 / 50%);
+    }
+
+    .practice-preview-dialog {
+        @apply max-w-5xl;
+    }
+
+    [data-plan-dragging] {
+        @apply opacity-60;
+    }
+
+    [data-plan-drop='before'] {
+        box-shadow: inset 0 2px var(--color-ink);
+    }
+
+    [data-plan-drop='after'] {
+        box-shadow: inset 0 -2px var(--color-ink);
+    }
+
+    .editor-mode {
+        @apply min-h-11 rounded-xl px-3 text-sm font-semibold text-muted hover:bg-paper hover:text-ink;
+    }
+
+    .editor-mode[aria-pressed='true'] {
+        @apply bg-ink-soft text-ink;
+    }
+
+    .theory-content {
+        @apply overflow-x-auto leading-relaxed wrap-anywhere;
+    }
+
+    .theory-content > * + * {
+        @apply mt-4;
+    }
+
+    .theory-content h2, .theory-content h3, .theory-content h4, .theory-content h5, .theory-content h6 {
+        @apply font-heading font-bold;
+    }
+
+    .theory-content h4, .theory-content h5, .theory-content h6 {
+        @apply text-sm;
+    }
+
+    .theory-content ul, .theory-content ol {
+        @apply list-outside ps-6;
+    }
+
+    .theory-content ul {
+        @apply list-disc;
+    }
+
+    .theory-content ol {
+        @apply list-decimal;
+    }
+
+    .theory-content li + li {
+        @apply mt-1;
+    }
+
+    .theory-content a {
+        @apply text-ink underline;
+    }
+
+    .theory-content blockquote {
+        @apply border-s-4 border-ink/30 ps-4 text-muted;
+    }
+
+    .theory-content pre {
+        @apply overflow-x-auto rounded-xl bg-paper p-4 text-sm;
+    }
+
+    .theory-content :not(pre) > code {
+        @apply rounded bg-ink-soft px-1 text-sm;
+    }
+
+    .theory-content hr {
+        @apply border-line;
+    }
+
+    .theory-content th, .theory-content td {
+        @apply border border-line px-2.5 py-1.5 align-top;
+    }
+
+    .theory-content img {
+        @apply h-auto max-w-full rounded-lg;
+    }
+
+    .theory-content iframe {
+        @apply block aspect-video w-full max-w-3xl rounded-lg border-0 bg-paper;
+    }
+
+    .theory-content .katex-display {
+        @apply overflow-x-auto overflow-y-hidden py-1;
+    }
+}
+
+/* Skill tags: admin editor and the student "Навички в фокусі" card. */
+.skill-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .6rem;
+}
+
+.skill-tags-list[hidden] { display: none; }
+
+.skill-tag { padding-inline-end: .3rem; }
+
+.skill-tag-remove {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: .1rem;
+}
+
+.skill-tag-remove:hover { background: rgb(43 68 176 / 12%); }
+
+.skill-tags-entry {
+    display: flex;
+    gap: .5rem;
+    margin-top: .6rem;
+}
+
+.skill-tags-entry .action { flex: none; }
+
+section.skills-card {
+    --skill-ink: var(--color-ink);
+    display: grid;
+    gap: .5rem;
+}
+
+.practice-page section.skills-card { --skill-ink: var(--practice-accent); }
+
+.skills-card h2 { margin-bottom: 0; }
+
+.skills-card .skills-card-lead {
+    color: var(--color-muted);
+    line-height: 1.45;
+}
+
+.skills-card .skills-card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.skills-card .skills-card-list li {
+    padding: .3rem .7rem;
+    border: 1px solid color-mix(in srgb, var(--skill-ink) 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--skill-ink) 7%, white);
+    color: var(--skill-ink);
+    font-size: .8125rem;
+    font-weight: 650;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+/* Only the desktop layouts have a right-hand rail for it. */
+@media (max-width: 63.999rem) {
+    section.skills-card { display: none; }
 }

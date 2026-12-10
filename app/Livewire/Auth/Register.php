@@ -13,7 +13,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::guest')]
-#[Title('Create your account')]
+#[Title('Створення акаунта')]
 class Register extends Component
 {
     public string $name = '';

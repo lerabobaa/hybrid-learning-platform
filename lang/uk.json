@@ -1,0 +1,9 @@
+{
+    "Forbidden": "Доступ заборонено",
+    "Not Found": "Сторінку не знайдено",
+    "Page Expired": "Сеанс завершився",
+    "Server Error": "Помилка сервера",
+    "Service Unavailable": "Сервіс недоступний",
+    "Too Many Requests": "Забагато запитів",
+    "Unauthorized": "Потрібно увійти"
+}

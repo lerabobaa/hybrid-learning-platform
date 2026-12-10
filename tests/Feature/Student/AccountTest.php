@@ -35,7 +35,7 @@ class AccountTest extends TestCase
             ->set('email', 'new@example.com')
             ->call('updateProfile')
             ->assertHasNoErrors()
-            ->assertSet('profileStatus', 'Profile saved.');
+            ->assertSet('profileStatus', 'Профіль збережено.');
 
         $user->refresh();
 
@@ -69,7 +69,7 @@ class AccountTest extends TestCase
             ->call('updatePassword')
             ->assertHasNoErrors()
             ->assertSet('current_password', '')
-            ->assertSet('passwordStatus', 'Password updated.');
+            ->assertSet('passwordStatus', 'Пароль змінено.');
 
         $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
     }

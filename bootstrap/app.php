@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trimStrings(except: ['practice_html', 'practice_css', 'practice_javascript']);
+
         // Unauthenticated visitors are sent to the login page of the area they tried to reach.
         $middleware->redirectGuestsTo(
             fn (Request $request) => $request->is('admin', 'admin/*')

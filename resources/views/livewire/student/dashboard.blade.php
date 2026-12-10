@@ -1,17 +1,25 @@
-<div>
-    <h1 class="text-2xl font-semibold tracking-tight">Hi, {{ auth()->user()->name }}</h1>
-    <p class="mt-1 text-slate-500">This is your learning space.</p>
+<div class="space-y-4">
+    <header class="panel paper-grid page-heading">
+        <p class="eyebrow mb-1 wrap-anywhere">Привіт, {{ auth()->user()->name }}</p>
+        <h1>Предмети</h1>
+    </header>
 
-    {{-- Lessons and other learning content will be added here. --}}
-    <section class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-        <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-            </svg>
-        </div>
-        <h2 class="mt-4 font-semibold">No lessons yet</h2>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-slate-500">
-            Your lessons and course materials will appear here once they are published.
-        </p>
-    </section>
+    @if ($subjects->isEmpty())
+        <section class="panel grid justify-items-center gap-3 px-4 py-12 text-center">
+            <span class="icon-tile"><x-icon name="book" /></span>
+            <h2>Доступних предметів поки немає</h2>
+        </section>
+    @else
+        <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Доступні предмети">
+            @foreach ($subjects as $subject)
+                <li>
+                    <a href="{{ route('subjects.show', $subject) }}" class="panel group flex h-full items-center gap-3 p-4 transition-colors hover:border-ink hover:bg-ink-soft/35 sm:p-5" wire:navigate>
+                        <x-subject-icon :subject="$subject" class="size-12" />
+                        <h2 class="min-w-0 flex-1 text-lg wrap-anywhere group-hover:text-ink">{{ $subject->title }}</h2>
+                        <x-icon name="arrow" class="text-ink" />
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    @endif
 </div>

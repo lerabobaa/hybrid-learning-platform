@@ -1,41 +1,41 @@
-<div class="space-y-8">
-    <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Dashboard</h1>
-        <p class="mt-1 text-slate-500">Overview of the platform.</p>
-    </div>
+<div class="space-y-4">
+    <header class="panel paper-grid page-heading">
+        <h1>Огляд</h1>
+        <p class="mt-2 text-sm text-muted">Статистика реєстрацій учнів.</p>
+    </header>
 
-    <dl class="grid gap-4 sm:grid-cols-3">
+    <dl class="grid gap-3 sm:grid-cols-3">
         @foreach ([
-            'Registered students' => $totalStudents,
-            'New in the last 7 days' => $newThisWeek,
-            'New today' => $newToday,
+            'Зареєстровані учні' => $totalStudents,
+            'За останні 7 днів' => $newThisWeek,
+            'Сьогодні' => $newToday,
         ] as $label => $value)
-            <div class="rounded-2xl border border-slate-200 bg-white p-5">
-                <dt class="text-sm text-slate-500">{{ $label }}</dt>
-                <dd class="mt-2 text-3xl font-semibold tabular-nums">{{ number_format($value) }}</dd>
+            <div class="panel p-4">
+                <dt class="text-sm text-muted">{{ $label }}</dt>
+                <dd class="mt-1 font-heading text-3xl font-bold tabular-nums">{{ number_format($value, 0, ',', ' ') }}</dd>
             </div>
         @endforeach
     </dl>
 
-    <section class="rounded-2xl border border-slate-200 bg-white">
-        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 class="font-semibold">Latest registrations</h2>
-            <a href="{{ route('admin.students') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500" wire:navigate>View all students</a>
+    <section class="panel">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3.5 sm:px-5">
+            <h2>Останні реєстрації</h2>
+            <a href="{{ route('admin.students') }}" class="text-link text-sm" wire:navigate>Усі учні</a>
         </div>
 
-        <ul class="divide-y divide-slate-100">
+        <ul class="divide-y divide-line">
             @forelse ($recentStudents as $student)
-                <li class="flex items-center justify-between gap-4 px-5 py-3 text-sm">
+                <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-5">
                     <div class="min-w-0">
-                        <p class="truncate font-medium">{{ $student->name }}</p>
-                        <p class="truncate text-slate-500">{{ $student->email }}</p>
+                        <p class="font-semibold wrap-anywhere">{{ $student->name }}</p>
+                        <p class="text-muted wrap-anywhere">{{ $student->email }}</p>
                     </div>
-                    <time class="shrink-0 text-slate-500" datetime="{{ $student->created_at->toIso8601String() }}">
+                    <time class="shrink-0 text-xs text-muted" datetime="{{ $student->created_at->toIso8601String() }}">
                         {{ $student->created_at->diffForHumans() }}
                     </time>
                 </li>
             @empty
-                <li class="px-5 py-8 text-center text-sm text-slate-500">No students have registered yet.</li>
+                <li class="px-5 py-8 text-center text-sm text-muted">Реєстрацій поки немає.</li>
             @endforelse
         </ul>
     </section>

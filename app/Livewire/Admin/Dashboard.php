@@ -8,7 +8,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::admin')]
-#[Title('Dashboard')]
+#[Title('Огляд')]
 class Dashboard extends Component
 {
     public function render()

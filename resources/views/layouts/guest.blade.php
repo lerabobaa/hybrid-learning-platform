@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
+<html lang="{{ app()->getLocale() }}">
 <head>
     @include('partials.head')
 </head>
-<body class="min-h-full bg-slate-50 font-sans text-slate-900 antialiased">
-    <div class="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-        <a href="{{ route('home') }}" class="mb-8 flex items-center gap-2 text-lg font-semibold" wire:navigate>
-            <x-logo class="size-8" />
-            {{ config('app.name') }}
+<body>
+    <main class="paper-grid flex min-h-dvh flex-col items-center justify-center px-4 py-10">
+        <a href="{{ route('home') }}" class="mb-6 flex items-center gap-2.5 font-heading text-xl font-bold" wire:navigate>
+            <x-logo />
+            Зошит
         </a>
 
-        <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div class="panel w-full max-w-md p-5 sm:p-8">
             {{ $slot }}
         </div>
-    </div>
+    </main>
 </body>
 </html>

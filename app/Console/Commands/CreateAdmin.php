@@ -11,9 +11,7 @@ use function Laravel\Prompts\password;
 use function Laravel\Prompts\text;
 
 /**
- * The only way to create an administrator account.
- *
- * There is intentionally no web route for admin registration.
+ * Create an administrator account from the console.
  */
 class CreateAdmin extends Command
 {

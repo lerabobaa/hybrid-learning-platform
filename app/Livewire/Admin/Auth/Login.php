@@ -12,7 +12,7 @@ use Livewire\Component;
  * Separate sign-in page for administrators (guard: "admin").
  */
 #[Layout('layouts::guest')]
-#[Title('Admin sign in')]
+#[Title('Вхід для адміністраторів')]
 class Login extends Component
 {
     use AttemptsLogin;

@@ -12,7 +12,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * A platform administrator.
  *
  * Admins live in their own table and authenticate through the "admin" guard.
- * They can only be created from the console: `php artisan admin:create`.
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]

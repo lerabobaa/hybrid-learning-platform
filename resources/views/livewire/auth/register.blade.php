@@ -1,18 +1,18 @@
 <div>
-    <h1 class="text-2xl font-semibold tracking-tight">Create your account</h1>
-    <p class="mt-1 text-sm text-slate-500">Join as a student to get access to your learning space.</p>
+    <h1 class="text-3xl">Створи акаунт</h1>
+    <p class="mt-2 text-sm text-muted">Зареєструйся, щоб обрати предмет і розпочати навчання.</p>
 
-    <form wire:submit="register" class="mt-8 space-y-5">
-        <x-input label="Full name" name="name" autocomplete="name" required autofocus />
-        <x-input label="Email" name="email" type="email" autocomplete="email" required />
-        <x-input label="Password" name="password" type="password" autocomplete="new-password" required />
-        <x-input label="Confirm password" name="password_confirmation" type="password" autocomplete="new-password" required />
+    <form wire:submit="register" class="mt-6 space-y-4">
+        <x-input label="Ім’я та прізвище" name="name" autocomplete="name" required autofocus />
+        <x-input label="Електронна пошта" name="email" type="email" autocomplete="email" required />
+        <x-input label="Пароль" name="password" type="password" autocomplete="new-password" required />
+        <x-input label="Підтвердження пароля" name="password_confirmation" type="password" autocomplete="new-password" required />
 
-        <x-button class="w-full" target="register">Create account</x-button>
+        <x-button class="w-full" target="register">Створити акаунт</x-button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-slate-500">
-        Already have an account?
-        <a href="{{ route('login') }}" class="font-medium text-indigo-600 hover:text-indigo-500" wire:navigate>Log in</a>
+    <p class="mt-5 text-center text-sm text-muted">
+        Вже маєш акаунт?
+        <a href="{{ route('login') }}" class="text-link" wire:navigate>Увійти</a>
     </p>
 </div>

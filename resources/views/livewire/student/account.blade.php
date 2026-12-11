@@ -11,6 +11,35 @@
         </form>
     </header>
 
+    @if ($mathProgress->isNotEmpty())
+        <section class="panel grid gap-4 p-4 sm:p-6" aria-labelledby="math-progress-title">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                    <h2 id="math-progress-title">Прогрес з математики</h2>
+                    <p class="mt-1 text-sm text-muted">Переглянуті конспекти та найкращий результат тесту з кожної теми.</p>
+                </div>
+                <a href="{{ route('lessons') }}" class="text-link text-sm" wire:navigate>До уроків</a>
+            </div>
+
+            <ul class="grid gap-3 md:grid-cols-3">
+                @foreach ($mathProgress as $item)
+                    <li class="grid content-start gap-3 rounded-xl border border-line p-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <a href="{{ route('lessons.topic', $item['topic']) }}" class="font-heading font-bold hover:text-ink" wire:navigate>{{ $item['topic']->title }}</a>
+                            @if ($item['attempts'])
+                                <span class="tag shrink-0">{{ trans_choice('mathai.attempts', $item['attempts'], ['count' => $item['attempts']]) }}</span>
+                            @endif
+                        </div>
+                        @include('livewire.student.mathai.partials.topic-progress', ['item' => $item])
+                        @if ($item['last'])
+                            <p class="text-xs text-muted">Останній тест: {{ $item['last']->finished_at->timezone(config('learning.timezone'))->format('d.m.Y') }} · {{ $item['last']->percentage() }}%</p>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
     <section class="panel grid gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div>
             <h2>Профіль</h2>

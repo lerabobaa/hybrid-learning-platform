@@ -19,6 +19,8 @@
                 <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')" icon="chart">Огляд</x-nav-link>
                 <x-nav-link :href="route('admin.students')" :active="request()->routeIs('admin.students')" icon="person">Учні</x-nav-link>
                 <x-nav-link :href="route('admin.subjects')" :active="request()->routeIs('admin.subjects', 'admin.subjects.*')" icon="book">Предмети</x-nav-link>
+                <x-nav-link :href="route('admin.lessons')" :active="request()->routeIs('admin.lessons', 'admin.lessons.*')" icon="plan">Уроки</x-nav-link>
+                <x-nav-link :href="route('admin.results')" :active="request()->routeIs('admin.results', 'admin.results.*')" icon="test">Результати тестів</x-nav-link>
                 <x-nav-link :href="route('admin.accounts')" :active="request()->routeIs('admin.accounts', 'admin.accounts.*')" icon="person">Адміністратори</x-nav-link>
                 <x-nav-link :href="route('admin.settings')" :active="request()->routeIs('admin.settings')" icon="settings">Налаштування</x-nav-link>
             </nav>

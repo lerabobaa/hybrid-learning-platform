@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Student;
 
+use App\Support\MathAi\StudentProgress;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -82,6 +83,7 @@ class Account extends Component
     {
         return view('livewire.student.account', [
             'user' => Auth::user(),
+            'mathProgress' => StudentProgress::for(Auth::user())->all(),
         ]);
     }
 }

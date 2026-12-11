@@ -56,6 +56,12 @@ Route::middleware('auth:web')->group(function () {
             Route::patch('/attempt/{attempt}', 'update')->whereNumber('attempt')->name('update');
             Route::post('/attempt/{attempt}/finish', 'finish')->whereNumber('attempt')->name('finish');
         });
+    Route::prefix('/lessons')->name('lessons')->group(function () {
+        Route::get('/', Student\MathAi\Topics::class);
+        Route::get('/{topic}', Student\MathAi\TopicShow::class)->name('.topic');
+        Route::get('/{topic}/test', Student\MathAi\TopicTest::class)->name('.test');
+        Route::get('/{topic}/{subtopic}', Student\MathAi\SubtopicShow::class)->scopeBindings()->name('.subtopic');
+    });
     Route::get('/account', Student\Account::class)->name('account');
     Route::post('/logout', [LogoutController::class, 'student'])->name('logout');
 });
@@ -115,6 +121,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 Route::patch('/items/{item}', 'updateItem')->whereNumber(['enrollment', 'item'])->name('items.update');
             });
         });
+        Route::prefix('/lessons')->name('lessons')->group(function () {
+            Route::get('/', Admin\MathAi\Topics::class);
+            Route::get('/{topic}', Admin\MathAi\TopicEdit::class)->name('.topic');
+            Route::get('/{topic}/subtopics/create', Admin\MathAi\SubtopicForm::class)->name('.subtopics.create');
+            Route::get('/{topic}/subtopics/{subtopic}', Admin\MathAi\SubtopicForm::class)->scopeBindings()->name('.subtopics.edit');
+            Route::get('/{topic}/tasks/create', Admin\MathAi\TaskForm::class)->name('.tasks.create');
+            Route::get('/{topic}/tasks/{task}', Admin\MathAi\TaskForm::class)->scopeBindings()->whereNumber('task')->name('.tasks.edit');
+        });
+        Route::get('/results', Admin\MathAi\Results::class)->name('results');
+        Route::get('/results/{student}', Admin\MathAi\StudentResults::class)->whereNumber('student')->name('results.student');
         Route::post('/logout', [LogoutController::class, 'admin'])->name('logout');
     });
 });

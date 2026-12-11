@@ -7,3 +7,6 @@
 - Create the first admin account with `php artisan admin:create`. Web account management requires the `admin` guard.
 - Production database is MySQL; tests use in-memory SQLite. Keep queries portable.
 - Run `php artisan test` and `vendor/bin/pint` before committing.
+- MATH AI (student `/lessons`, admin `/admin/lessons`, `/admin/results`) lives in `App\*\MathAi` namespaces and
+  `mathai_*` tables; content comes from `database/seeders/data/mathai/curriculum.json` via `MathAiSeeder`.
+  Don't change the subjects/learning plans/skills tables for it.

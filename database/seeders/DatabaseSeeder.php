@@ -23,5 +23,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory(24)->create();
+
+        $this->call(MathAiSeeder::class);
     }
 }

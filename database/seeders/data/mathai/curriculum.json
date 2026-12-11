@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "note": "Стартовий навчальний контент MATH AI. Онлайн-уроки (lesson_url) буде додано пізніше.",
+  "topics": [
+    {
+      "slug": "funktsii",
+      "title": "Функції",
+      "description": "Властивості та графіки основних функцій, степені й корені, показникова та логарифмічна функції, похідна.",
+      "subtopics": [
+        {
+          "slug": "poniattia-funktsii",
+          "title": "Поняття функції та її властивості",
+          "summary": "Область визначення і значень, парність, монотонність, перетворення графіків.",
+          "lesson_url": null,
+          "interactive_type": "graph",
+          "cheat_sheet": "## Що таке функція\nФункція $y = f(x)$ — правило, за яким кожному $x$ з області визначення відповідає **одне** значення $y$.\n\n- **Область визначення** $D(f)$ — усі допустимі значення $x$.\n- **Область значень** $E(f)$ — усі значення, яких набуває $y$.\n\n## Обмеження в області визначення\n| Вираз | Умова |\n|---|---|\n| $\\dfrac{1}{g(x)}$ | $g(x) \\ne 0$ |\n| $\\sqrt{g(x)}$ (корінь парного степеня) | $g(x) \\ge 0$ |\n| $\\log_a g(x)$ | $g(x) > 0$ |\n| $\\operatorname{tg} x$ | $x \\ne \\dfrac{\\pi}{2} + \\pi n,\\ n \\in \\mathbb{Z}$ |\n\n## Властивості\n- **Парна:** $f(-x) = f(x)$, графік симетричний відносно осі $Oy$.\n- **Непарна:** $f(-x) = -f(x)$, графік симетричний відносно початку координат.\n- **Зростає** на проміжку, якщо більшому $x$ відповідає більше значення $y$; **спадає** — якщо менше.\n- **Нулі функції** — значення $x$, при яких $f(x) = 0$.\n\n## Перетворення графіків\n| Формула | Що відбувається з графіком $y = f(x)$ |\n|---|---|\n| $y = f(x) + b$ | зсув на $b$ уздовж осі $Oy$ |\n| $y = f(x - a)$ | зсув на $a$ уздовж осі $Ox$ (вправо при $a > 0$) |\n| $y = -f(x)$ | симетрія відносно осі $Ox$ |\n| $y = f(-x)$ | симетрія відносно осі $Oy$ |\n| $y = k\\,f(x)$, $k > 1$ | розтяг від осі $Ox$ у $k$ разів |"
+        },
+        {
+          "slug": "liniina-ta-kvadratychna",
+          "title": "Лінійна та квадратична функції",
+          "summary": "Кутовий коефіцієнт, парабола, вершина, дискримінант і теорема Вієта.",
+          "lesson_url": null,
+          "interactive_type": "graph",
+          "cheat_sheet": "## Лінійна функція $y = kx + b$\n- $k$ — кутовий коефіцієнт: при $k > 0$ функція зростає, при $k < 0$ — спадає, при $k = 0$ — стала.\n- Графік перетинає вісь $Oy$ у точці $(0;\\ b)$.\n- Прямі $y = k_1x + b_1$ і $y = k_2x + b_2$ паралельні, якщо $k_1 = k_2$ і $b_1 \\ne b_2$.\n\n## Квадратична функція $y = ax^2 + bx + c$, $a \\ne 0$\n- Графік — парабола; вітки напрямлені вгору при $a > 0$ і вниз при $a < 0$.\n- Вершина: $x_0 = -\\dfrac{b}{2a}$, $y_0 = f(x_0)$; вісь симетрії $x = x_0$.\n- Дискримінант $D = b^2 - 4ac$:\n    - $D > 0$ — два корені $x_{1,2} = \\dfrac{-b \\pm \\sqrt{D}}{2a}$;\n    - $D = 0$ — один корінь $x = -\\dfrac{b}{2a}$;\n    - $D < 0$ — коренів немає.\n- **Теорема Вієта** для $x^2 + px + q = 0$: $x_1 + x_2 = -p$, $x_1 x_2 = q$.\n\n## Область значень\nПри $a > 0$: $E(f) = [y_0;\\ +\\infty)$; при $a < 0$: $E(f) = (-\\infty;\\ y_0]$."
+        },
+        {
+          "slug": "stepeni-ta-koreni",
+          "title": "Степені та корені",
+          "summary": "Властивості степенів, корінь n-го степеня, степенева функція.",
+          "lesson_url": null,
+          "interactive_type": null,
+          "cheat_sheet": "## Властивості степенів ($a > 0$, $b > 0$)\n- $a^m \\cdot a^n = a^{m+n}$, $\\quad \\dfrac{a^m}{a^n} = a^{m-n}$, $\\quad (a^m)^n = a^{mn}$\n- $(ab)^n = a^n b^n$, $\\quad a^0 = 1$, $\\quad a^{-n} = \\dfrac{1}{a^n}$\n- $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$\n\n## Корінь $n$-го степеня\n- $\\sqrt[n]{ab} = \\sqrt[n]{a}\\cdot\\sqrt[n]{b}$, $\\quad \\sqrt[n]{\\dfrac{a}{b}} = \\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}$ ($a \\ge 0$, $b > 0$)\n- $\\sqrt{a^2} = |a|$; $\\quad (\\sqrt{a})^2 = a$ при $a \\ge 0$\n- Корінь парного степеня існує лише з невід’ємного числа.\n\n## Степенева функція $y = x^n$, $n \\in \\mathbb{N}$\n- $n$ парне: функція парна, $E = [0;\\ +\\infty)$.\n- $n$ непарне: функція непарна і зростає, $E = \\mathbb{R}$.\n- $y = \\sqrt{x}$: $D = [0;\\ +\\infty)$, функція зростає."
+        },
+        {
+          "slug": "pokaznykova-i-logaryfmy",
+          "title": "Показникова функція та логарифми",
+          "summary": "Властивості показникової функції, логарифмів, рівняння та нерівності.",
+          "lesson_url": null,
+          "interactive_type": "graph",
+          "cheat_sheet": "## Показникова функція $y = a^x$ ($a > 0$, $a \\ne 1$)\n- $D = \\mathbb{R}$, $E = (0;\\ +\\infty)$, графік проходить через точку $(0;\\ 1)$.\n- При $a > 1$ функція зростає, при $0 < a < 1$ — спадає.\n\n## Логарифм\n$\\log_a b = c \\iff a^c = b$, де $a > 0$, $a \\ne 1$, $b > 0$.\n\n| Властивість | Формула |\n|---|---|\n| Основна тотожність | $a^{\\log_a b} = b$ |\n| Логарифм добутку | $\\log_a (bc) = \\log_a b + \\log_a c$ |\n| Логарифм частки | $\\log_a \\dfrac{b}{c} = \\log_a b - \\log_a c$ |\n| Логарифм степеня | $\\log_a b^k = k \\log_a b$ |\n| Перехід до нової основи | $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$ |\n\nПозначення: $\\lg b = \\log_{10} b$, $\\ln b = \\log_e b$.\n\n## Рівняння та нерівності\n- $a^{f(x)} = a^{g(x)} \\iff f(x) = g(x)$.\n- $\\log_a f(x) = \\log_a g(x) \\iff f(x) = g(x) > 0$.\n- Якщо $a > 1$, знак нерівності **зберігається**; якщо $0 < a < 1$ — **змінюється** на протилежний."
+        },
+        {
+          "slug": "pokhidna",
+          "title": "Похідна та її застосування",
+          "summary": "Таблиця похідних, правила диференціювання, дотична, екстремуми.",
+          "lesson_url": null,
+          "interactive_type": "graph",
+          "cheat_sheet": "## Таблиця похідних\n| Функція | Похідна |\n|---|---|\n| $C$ | $0$ |\n| $x^n$ | $n x^{n-1}$ |\n| $\\sqrt{x}$ | $\\dfrac{1}{2\\sqrt{x}}$ |\n| $e^x$ | $e^x$ |\n| $a^x$ | $a^x \\ln a$ |\n| $\\ln x$ | $\\dfrac{1}{x}$ |\n| $\\sin x$ | $\\cos x$ |\n| $\\cos x$ | $-\\sin x$ |\n\n## Правила диференціювання\n- $(u \\pm v)' = u' \\pm v'$, $\\quad (Cu)' = Cu'$\n- $(uv)' = u'v + uv'$, $\\quad \\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$\n- $\\big(f(g(x))\\big)' = f'(g(x)) \\cdot g'(x)$\n\n## Застосування\n- Кутовий коефіцієнт дотичної: $k = f'(x_0)$; рівняння дотичної: $y = f(x_0) + f'(x_0)(x - x_0)$.\n- Якщо $f'(x) > 0$, функція зростає; якщо $f'(x) < 0$ — спадає.\n- Критичні точки: $f'(x) = 0$ або похідна не існує. Зміна знака $f'$ з «+» на «−» — максимум, з «−» на «+» — мінімум.\n- Найбільше і найменше значення на $[a;\\ b]$: порівняйте значення $f$ у критичних точках і на кінцях відрізка.\n- Фізичний зміст: $v(t) = s'(t)$, $a(t) = v'(t)$."
+        }
+      ],
+      "tasks": [
+        {
+          "key": "f-domain-root",
+          "subtopic": "poniattia-funktsii",
+          "type": "single_choice",
+          "prompt": "Знайдіть область визначення функції $y = \\sqrt{x - 3}$.",
+          "options": [
+            "$(-\\infty;\\ 3]$",
+            "$[3;\\ +\\infty)$",
+            "$(3;\\ +\\infty)$",
+            "$[-3;\\ +\\infty)$",
+            "$(-\\infty;\\ +\\infty)$"
+          ],
+          "answer": 1,
+          "hint": "Вираз під квадратним коренем має бути невід’ємним: $x - 3 \\ge 0$.",
+          "explanation": "$x - 3 \\ge 0 \\Rightarrow x \\ge 3$, тобто $D(y) = [3;\\ +\\infty)$."
+        },
+        {
+          "key": "f-even",
+          "subtopic": "poniattia-funktsii",
+          "type": "single_choice",
+          "prompt": "Яка з наведених функцій є парною?",
+          "options": [
+            "$y = x^3$",
+            "$y = x + 1$",
+            "$y = x^4 - 2x^2$",
+            "$y = \\sqrt{x}$",
+            "$y = 2^x$"
+          ],
+          "answer": 2,
+          "hint": "Функція парна, якщо її область визначення симетрична відносно нуля і $f(-x) = f(x)$.",
+          "explanation": "$(-x)^4 - 2(-x)^2 = x^4 - 2x^2$. Інші функції цю умову не задовольняють, а $y = \\sqrt{x}$ має несиметричну область визначення."
+        },
+        {
+          "key": "f-vertex",
+          "subtopic": "liniina-ta-kvadratychna",
+          "type": "single_choice",
+          "prompt": "Укажіть абсцису вершини параболи $y = x^2 - 6x + 5$.",
+          "options": [
+            "$-6$",
+            "$-3$",
+            "$3$",
+            "$5$",
+            "$6$"
+          ],
+          "answer": 2,
+          "hint": "Абсциса вершини параболи $y = ax^2 + bx + c$ дорівнює $x_0 = -\\dfrac{b}{2a}$.",
+          "explanation": "$a = 1$, $b = -6$, тому $x_0 = -\\dfrac{-6}{2 \\cdot 1} = 3$."
+        },
+        {
+          "key": "f-powers",
+          "subtopic": "stepeni-ta-koreni",
+          "type": "single_choice",
+          "prompt": "Спростіть вираз $\\dfrac{a^7 \\cdot a^{-2}}{a^3}$, де $a \\ne 0$.",
+          "options": [
+            "$a^{12}$",
+            "$a^{8}$",
+            "$a^{-2}$",
+            "$a^{\\frac{14}{3}}$",
+            "$a^{2}$"
+          ],
+          "answer": 4,
+          "hint": "Під час множення степенів з однаковою основою показники додають, під час ділення — віднімають.",
+          "explanation": "$a^7 \\cdot a^{-2} = a^{5}$, а $\\dfrac{a^5}{a^3} = a^{2}$."
+        },
+        {
+          "key": "f-logs",
+          "subtopic": "pokaznykova-i-logaryfmy",
+          "type": "single_choice",
+          "prompt": "Обчисліть $\\log_2 32 - \\log_3 9$.",
+          "options": [
+            "$1$",
+            "$3$",
+            "$5$",
+            "$7$",
+            "$\\log_6 23$"
+          ],
+          "answer": 1,
+          "hint": "$\\log_2 32$ — це показник степеня, до якого треба піднести $2$, щоб отримати $32$.",
+          "explanation": "$\\log_2 32 = 5$, бо $2^5 = 32$; $\\log_3 9 = 2$, бо $3^2 = 9$. Отже, $5 - 2 = 3$."
+        },
+        {
+          "key": "f-derivative",
+          "subtopic": "pokhidna",
+          "type": "single_choice",
+          "prompt": "Знайдіть похідну функції $f(x) = x^3 - 4x$.",
+          "options": [
+            "$3x^2 - 4$",
+            "$x^2 - 4$",
+            "$3x^2 - 4x$",
+            "$3x - 4$",
+            "$\\dfrac{x^4}{4} - 2x^2$"
+          ],
+          "answer": 0,
+          "hint": "Скористайтеся формулами $(x^n)' = nx^{n-1}$ і $(kx)' = k$.",
+          "explanation": "$(x^3)' = 3x^2$, $(4x)' = 4$, тому $f'(x) = 3x^2 - 4$."
+        },
+        {
+          "key": "f-properties",
+          "subtopic": "pokaznykova-i-logaryfmy",
+          "type": "matching",
+          "prompt": "Установіть відповідність між функцією (1–3) та її властивістю (А–Д).",
+          "options": {
+            "left": [
+              "$y = 2^x$",
+              "$y = \\log_{0{,}5} x$",
+              "$y = x^2 - 4$"
+            ],
+            "right": [
+              "спадає на всій області визначення",
+              "зростає на всій області визначення",
+              "має найменше значення $-4$",
+              "графік проходить через точку $(0;\\ 0)$",
+              "область визначення — $[0;\\ +\\infty)$"
+            ]
+          },
+          "answer": [
+            1,
+            0,
+            2
+          ],
+          "hint": "Функції $y = a^x$ і $y = \\log_a x$ зростають при $a > 1$ і спадають при $0 < a < 1$. Парабола з вітками вгору має найменше значення у вершині.",
+          "explanation": "1 — Б: основа $2 > 1$. 2 — А: основа $0{,}5 < 1$. 3 — В: вершина параболи $(0;\\ -4)$, вітки напрямлені вгору."
+        },
+        {
+          "key": "f-tangent-slope",
+          "subtopic": "pokhidna",
+          "type": "short_answer",
+          "prompt": "Знайдіть кутовий коефіцієнт дотичної до графіка функції $f(x) = x^2 + 3x$ у точці з абсцисою $x_0 = 2$.",
+          "options": null,
+          "answer": "7",
+          "hint": "Кутовий коефіцієнт дотичної дорівнює значенню похідної в точці дотику: $k = f'(x_0)$.",
+          "explanation": "$f'(x) = 2x + 3$, тому $k = f'(2) = 2 \\cdot 2 + 3 = 7$."
+        },
+        {
+          "key": "f-exp-equation",
+          "subtopic": "pokaznykova-i-logaryfmy",
+          "type": "short_answer",
+          "prompt": "Розв’яжіть рівняння $5^{2x} = 125$.",
+          "options": null,
+          "answer": "1.5",
+          "hint": "Подайте $125$ як степінь числа $5$ і прирівняйте показники.",
+          "explanation": "$125 = 5^3$, тому $2x = 3$, звідки $x = 1{,}5$."
+        }
+      ]
+    },
+    {
+      "slug": "tryhonometriia",
+      "title": "Тригонометрія",
+      "description": "Одиничне коло, графіки тригонометричних функцій, тотожності, формули та рівняння.",
+      "subtopics": [
+        {
+          "slug": "odynychne-kolo",
+          "title": "Радіанна міра кута та одиничне коло",
+          "summary": "Переведення градусів у радіани, знаки за чвертями, табличні значення.",
+          "lesson_url": null,
+          "interactive_type": "unit_circle",
+          "cheat_sheet": "## Радіанна міра\n$180^\\circ = \\pi$ рад, тому $1^\\circ = \\dfrac{\\pi}{180}$ рад.\n\n| Градуси | $0^\\circ$ | $30^\\circ$ | $45^\\circ$ | $60^\\circ$ | $90^\\circ$ | $180^\\circ$ |\n|---|---|---|---|---|---|---|\n| Радіани | $0$ | $\\dfrac{\\pi}{6}$ | $\\dfrac{\\pi}{4}$ | $\\dfrac{\\pi}{3}$ | $\\dfrac{\\pi}{2}$ | $\\pi$ |\n\n## Одиничне коло\nТочка кола, що відповідає куту $\\alpha$, має координати $(\\cos\\alpha;\\ \\sin\\alpha)$.\n- $\\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}$, $\\quad \\operatorname{ctg}\\alpha = \\dfrac{\\cos\\alpha}{\\sin\\alpha}$.\n- $-1 \\le \\sin\\alpha \\le 1$, $\\quad -1 \\le \\cos\\alpha \\le 1$.\n\n## Знаки за чвертями\n| Чверть | $\\sin\\alpha$ | $\\cos\\alpha$ | $\\operatorname{tg}\\alpha$ |\n|---|---|---|---|\n| I | + | + | + |\n| II | + | − | − |\n| III | − | − | + |\n| IV | − | + | − |\n\n## Табличні значення\n| $\\alpha$ | $0$ | $\\dfrac{\\pi}{6}$ | $\\dfrac{\\pi}{4}$ | $\\dfrac{\\pi}{3}$ | $\\dfrac{\\pi}{2}$ |\n|---|---|---|---|---|---|\n| $\\sin\\alpha$ | $0$ | $\\dfrac{1}{2}$ | $\\dfrac{\\sqrt2}{2}$ | $\\dfrac{\\sqrt3}{2}$ | $1$ |\n| $\\cos\\alpha$ | $1$ | $\\dfrac{\\sqrt3}{2}$ | $\\dfrac{\\sqrt2}{2}$ | $\\dfrac{1}{2}$ | $0$ |\n| $\\operatorname{tg}\\alpha$ | $0$ | $\\dfrac{\\sqrt3}{3}$ | $1$ | $\\sqrt3$ | — |"
+        },
+        {
+          "slug": "hrafiky",
+          "title": "Тригонометричні функції та їхні графіки",
+          "summary": "Властивості синуса, косинуса й тангенса, період, область значень.",
+          "lesson_url": null,
+          "interactive_type": "graph",
+          "cheat_sheet": "## Функція $y = \\sin x$\n- $D = \\mathbb{R}$, $E = [-1;\\ 1]$, функція непарна, період $T = 2\\pi$.\n- Нулі: $x = \\pi n$; найбільше значення $1$ при $x = \\dfrac{\\pi}{2} + 2\\pi n$.\n\n## Функція $y = \\cos x$\n- $D = \\mathbb{R}$, $E = [-1;\\ 1]$, функція парна, період $T = 2\\pi$.\n- Нулі: $x = \\dfrac{\\pi}{2} + \\pi n$; найбільше значення $1$ при $x = 2\\pi n$.\n\n## Функція $y = \\operatorname{tg} x$\n- $x \\ne \\dfrac{\\pi}{2} + \\pi n$, $E = \\mathbb{R}$, функція непарна, період $T = \\pi$.\n- Зростає на кожному проміжку області визначення.\n\n## Перетворення\n- $y = A\\sin(kx + b)$: $E = [-|A|;\\ |A|]$, період $T = \\dfrac{2\\pi}{|k|}$.\n- Для $y = \\operatorname{tg} kx$ період $T = \\dfrac{\\pi}{|k|}$.\n\nТут і далі $n \\in \\mathbb{Z}$."
+        },
+        {
+          "slug": "totozhnosti-ta-zvedennia",
+          "title": "Основні тотожності та формули зведення",
+          "summary": "Зв’язок між функціями одного кута, парність, правило зведення.",
+          "lesson_url": null,
+          "interactive_type": null,
+          "cheat_sheet": "## Основні тотожності\n- $\\sin^2\\alpha + \\cos^2\\alpha = 1$\n- $\\operatorname{tg}\\alpha \\cdot \\operatorname{ctg}\\alpha = 1$\n- $1 + \\operatorname{tg}^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$, $\\quad 1 + \\operatorname{ctg}^2\\alpha = \\dfrac{1}{\\sin^2\\alpha}$\n\n## Парність\n$\\sin(-\\alpha) = -\\sin\\alpha$, $\\quad \\cos(-\\alpha) = \\cos\\alpha$, $\\quad \\operatorname{tg}(-\\alpha) = -\\operatorname{tg}\\alpha$.\n\n## Формули зведення\n1. Якщо в аргументі $\\dfrac{\\pi}{2}$ або $\\dfrac{3\\pi}{2}$, функція змінюється на кофункцію ($\\sin \\leftrightarrow \\cos$, $\\operatorname{tg} \\leftrightarrow \\operatorname{ctg}$); якщо $\\pi$ або $2\\pi$ — не змінюється.\n2. Знак результату — це знак **початкової** функції в чверті, куди потрапляє кут (вважаємо $\\alpha$ гострим).\n\nПриклади: $\\sin(\\pi - \\alpha) = \\sin\\alpha$, $\\quad \\cos(\\pi + \\alpha) = -\\cos\\alpha$, $\\quad \\sin\\left(\\dfrac{\\pi}{2} + \\alpha\\right) = \\cos\\alpha$, $\\quad \\cos\\left(\\dfrac{3\\pi}{2} - \\alpha\\right) = -\\sin\\alpha$."
+        },
+        {
+          "slug": "formuly-dodavannia",
+          "title": "Формули додавання та подвійного кута",
+          "summary": "Синус і косинус суми та різниці, подвійний кут, пониження степеня.",
+          "lesson_url": null,
+          "interactive_type": null,
+          "cheat_sheet": "## Формули додавання\n- $\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$\n- $\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$\n- $\\operatorname{tg}(\\alpha \\pm \\beta) = \\dfrac{\\operatorname{tg}\\alpha \\pm \\operatorname{tg}\\beta}{1 \\mp \\operatorname{tg}\\alpha\\operatorname{tg}\\beta}$\n\n## Подвійний кут\n- $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$\n- $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = 2\\cos^2\\alpha - 1 = 1 - 2\\sin^2\\alpha$\n- $\\operatorname{tg} 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 - \\operatorname{tg}^2\\alpha}$\n\n## Пониження степеня\n- $\\sin^2\\alpha = \\dfrac{1 - \\cos 2\\alpha}{2}$, $\\quad \\cos^2\\alpha = \\dfrac{1 + \\cos 2\\alpha}{2}$"
+        },
+        {
+          "slug": "rivniannia",
+          "title": "Тригонометричні рівняння",
+          "summary": "Формули коренів найпростіших рівнянь, окремі випадки, основні прийоми.",
+          "lesson_url": null,
+          "interactive_type": "unit_circle",
+          "cheat_sheet": "## Найпростіші рівняння ($n \\in \\mathbb{Z}$)\n| Рівняння | Розв’язки |\n|---|---|\n| $\\sin x = a$, $|a| \\le 1$ | $x = (-1)^n \\arcsin a + \\pi n$ |\n| $\\cos x = a$, $|a| \\le 1$ | $x = \\pm\\arccos a + 2\\pi n$ |\n| $\\operatorname{tg} x = a$ | $x = \\operatorname{arctg} a + \\pi n$ |\n\nЯкщо $|a| > 1$, рівняння $\\sin x = a$ і $\\cos x = a$ не мають розв’язків.\n\n## Окремі випадки\n- $\\sin x = 0 \\iff x = \\pi n$; $\\quad \\sin x = 1 \\iff x = \\dfrac{\\pi}{2} + 2\\pi n$; $\\quad \\sin x = -1 \\iff x = -\\dfrac{\\pi}{2} + 2\\pi n$\n- $\\cos x = 0 \\iff x = \\dfrac{\\pi}{2} + \\pi n$; $\\quad \\cos x = 1 \\iff x = 2\\pi n$; $\\quad \\cos x = -1 \\iff x = \\pi + 2\\pi n$\n\n## Основні прийоми\n- **Заміна змінної:** $2\\sin^2 x - \\sin x - 1 = 0$, нехай $t = \\sin x$, $|t| \\le 1$.\n- **Розкладання на множники:** $\\sin 2x = \\cos x \\Rightarrow \\cos x\\,(2\\sin x - 1) = 0$.\n- **Однорідні рівняння:** поділіть на $\\cos x$ (або $\\cos^2 x$), переконавшись, що $\\cos x \\ne 0$."
+        }
+      ],
+      "tasks": [
+        {
+          "key": "t-table-values",
+          "subtopic": "odynychne-kolo",
+          "type": "single_choice",
+          "prompt": "Обчисліть $\\sin\\dfrac{\\pi}{6} + \\cos\\dfrac{\\pi}{3}$.",
+          "options": [
+            "$\\dfrac{1}{2}$",
+            "$1$",
+            "$\\sqrt3$",
+            "$\\dfrac{\\sqrt3}{2}$",
+            "$\\dfrac{1 + \\sqrt3}{2}$"
+          ],
+          "answer": 1,
+          "hint": "Скористайтеся таблицею значень: $\\dfrac{\\pi}{6} = 30^\\circ$, $\\dfrac{\\pi}{3} = 60^\\circ$.",
+          "explanation": "$\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$ і $\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$, тому сума дорівнює $1$."
+        },
+        {
+          "key": "t-radians",
+          "subtopic": "odynychne-kolo",
+          "type": "single_choice",
+          "prompt": "Укажіть радіанну міру кута $135^\\circ$.",
+          "options": [
+            "$\\dfrac{3\\pi}{5}$",
+            "$\\dfrac{2\\pi}{3}$",
+            "$\\dfrac{5\\pi}{6}$",
+            "$\\dfrac{3\\pi}{4}$",
+            "$\\dfrac{4\\pi}{3}$"
+          ],
+          "answer": 3,
+          "hint": "$180^\\circ = \\pi$ рад, тому кут $n^\\circ$ дорівнює $\\dfrac{\\pi n}{180}$ рад.",
+          "explanation": "$\\dfrac{135\\pi}{180} = \\dfrac{3\\pi}{4}$."
+        },
+        {
+          "key": "t-period",
+          "subtopic": "hrafiky",
+          "type": "single_choice",
+          "prompt": "Знайдіть найменший додатний період функції $y = \\cos 4x$.",
+          "options": [
+            "$4\\pi$",
+            "$2\\pi$",
+            "$\\pi$",
+            "$\\dfrac{\\pi}{4}$",
+            "$\\dfrac{\\pi}{2}$"
+          ],
+          "answer": 4,
+          "hint": "Період функції $y = \\cos kx$ дорівнює $T = \\dfrac{2\\pi}{|k|}$.",
+          "explanation": "$T = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$."
+        },
+        {
+          "key": "t-identity",
+          "subtopic": "totozhnosti-ta-zvedennia",
+          "type": "single_choice",
+          "prompt": "Відомо, що $\\cos\\alpha = -0{,}6$ і $\\alpha$ — кут II чверті. Знайдіть $\\sin\\alpha$.",
+          "options": [
+            "$-0{,}8$",
+            "$0{,}4$",
+            "$0{,}8$",
+            "$-0{,}4$",
+            "$0{,}64$"
+          ],
+          "answer": 2,
+          "hint": "Використайте тотожність $\\sin^2\\alpha + \\cos^2\\alpha = 1$ і врахуйте знак синуса в II чверті.",
+          "explanation": "$\\sin^2\\alpha = 1 - 0{,}36 = 0{,}64$, тож $\\sin\\alpha = \\pm 0{,}8$. У II чверті синус додатний, тому $\\sin\\alpha = 0{,}8$."
+        },
+        {
+          "key": "t-reduction",
+          "subtopic": "totozhnosti-ta-zvedennia",
+          "type": "single_choice",
+          "prompt": "Спростіть вираз $\\sin(\\pi - \\alpha) + \\cos\\left(\\dfrac{\\pi}{2} + \\alpha\\right)$.",
+          "options": [
+            "$2\\sin\\alpha$",
+            "$0$",
+            "$\\sin\\alpha + \\cos\\alpha$",
+            "$2\\cos\\alpha$",
+            "$-2\\sin\\alpha$"
+          ],
+          "answer": 1,
+          "hint": "Застосуйте формули зведення до кожного доданка окремо: у другому доданку функція змінюється на кофункцію.",
+          "explanation": "$\\sin(\\pi - \\alpha) = \\sin\\alpha$; $\\cos\\left(\\dfrac{\\pi}{2} + \\alpha\\right) = -\\sin\\alpha$, бо кут у II чверті, де косинус від’ємний. Сума дорівнює $0$."
+        },
+        {
+          "key": "t-equation",
+          "subtopic": "rivniannia",
+          "type": "single_choice",
+          "prompt": "Розв’яжіть рівняння $\\cos x = \\dfrac{1}{2}$ ($n \\in \\mathbb{Z}$).",
+          "options": [
+            "$\\pm\\dfrac{\\pi}{3} + 2\\pi n$",
+            "$(-1)^n\\dfrac{\\pi}{6} + \\pi n$",
+            "$\\pm\\dfrac{\\pi}{6} + 2\\pi n$",
+            "$\\dfrac{\\pi}{3} + \\pi n$",
+            "$\\pm\\dfrac{2\\pi}{3} + 2\\pi n$"
+          ],
+          "answer": 0,
+          "hint": "Скористайтеся формулою $x = \\pm\\arccos a + 2\\pi n$ і згадайте, косинус якого кута дорівнює $\\dfrac{1}{2}$.",
+          "explanation": "$\\arccos\\dfrac{1}{2} = \\dfrac{\\pi}{3}$, тому $x = \\pm\\dfrac{\\pi}{3} + 2\\pi n$, $n \\in \\mathbb{Z}$."
+        },
+        {
+          "key": "t-formulas",
+          "subtopic": "formuly-dodavannia",
+          "type": "matching",
+          "prompt": "Установіть відповідність між виразом (1–3) та виразом, що йому тотожно дорівнює (А–Д).",
+          "options": {
+            "left": [
+              "$\\cos^2\\alpha - \\sin^2\\alpha$",
+              "$1 - \\cos^2\\alpha$",
+              "$\\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$"
+            ],
+            "right": [
+              "$\\sin^2\\alpha$",
+              "$\\cos 2\\alpha$",
+              "$\\sin(\\alpha + \\beta)$",
+              "$\\cos(\\alpha - \\beta)$",
+              "$\\sin 2\\alpha$"
+            ]
+          },
+          "answer": [
+            1,
+            0,
+            2
+          ],
+          "hint": "Згадайте формулу косинуса подвійного кута, основну тригонометричну тотожність і формулу синуса суми.",
+          "explanation": "1 — Б: $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$. 2 — А: з тотожності $\\sin^2\\alpha + \\cos^2\\alpha = 1$. 3 — В: формула синуса суми."
+        },
+        {
+          "key": "t-roots-count",
+          "subtopic": "rivniannia",
+          "type": "short_answer",
+          "prompt": "Скільки коренів має рівняння $\\sin x = 0$ на проміжку $[0;\\ 2\\pi]$?",
+          "options": null,
+          "answer": "3",
+          "hint": "$\\sin x = 0 \\iff x = \\pi n$, $n \\in \\mathbb{Z}$. Виберіть значення, що належать проміжку.",
+          "explanation": "На проміжку $[0;\\ 2\\pi]$ лежать корені $0$, $\\pi$ і $2\\pi$ — усього три."
+        },
+        {
+          "key": "t-tangent-sum",
+          "subtopic": "formuly-dodavannia",
+          "type": "short_answer",
+          "prompt": "Знайдіть $\\operatorname{tg}\\alpha$, якщо $\\operatorname{tg}(\\alpha + 45^\\circ) = 3$.",
+          "options": null,
+          "answer": "0.5",
+          "hint": "Розпишіть $\\operatorname{tg}(\\alpha + 45^\\circ)$ за формулою тангенса суми; $\\operatorname{tg}45^\\circ = 1$.",
+          "explanation": "$\\dfrac{\\operatorname{tg}\\alpha + 1}{1 - \\operatorname{tg}\\alpha} = 3 \\Rightarrow \\operatorname{tg}\\alpha + 1 = 3 - 3\\operatorname{tg}\\alpha \\Rightarrow \\operatorname{tg}\\alpha = 0{,}5$."
+        }
+      ]
+    },
+    {
+      "slug": "stereometriia",
+      "title": "Стереометрія",
+      "description": "Прямі та площини у просторі, многогранники й тіла обертання: площі поверхонь та об’єми.",
+      "subtopics": [
+        {
+          "slug": "priami-i-ploshchyny",
+          "title": "Прямі та площини у просторі",
+          "summary": "Взаємне розміщення, перпендикулярність, кути та відстані.",
+          "lesson_url": null,
+          "interactive_type": "model_3d",
+          "cheat_sheet": "## Аксіоми та взаємне розміщення\n- Через три точки, що не лежать на одній прямій, проходить єдина площина.\n- Дві прямі у просторі **перетинаються**, **паралельні** (лежать в одній площині й не перетинаються) або **мимобіжні** (не лежать в одній площині).\n- Пряма лежить у площині, перетинає її або паралельна їй.\n\n## Перпендикулярність\n- **Ознака перпендикулярності прямої і площини:** пряма перпендикулярна до площини, якщо вона перпендикулярна до двох прямих цієї площини, що перетинаються.\n- **Теорема про три перпендикуляри:** похила перпендикулярна до прямої, що лежить у площині, тоді й лише тоді, коли проєкція похилої перпендикулярна до цієї прямої.\n\n## Кути та відстані\n- Кут між прямою і площиною — кут між прямою та її проєкцією на площину.\n- Двогранний кут вимірюють лінійним кутом: його сторони перпендикулярні до ребра.\n- Відстань від точки до площини — довжина перпендикуляра.\n- Якщо $AO$ — перпендикуляр до площини, $AB$ — похила, $OB$ — її проєкція, то $AB^2 = AO^2 + OB^2$."
+        },
+        {
+          "slug": "pryzma",
+          "title": "Призма та прямокутний паралелепіпед",
+          "summary": "Бічна та повна поверхні, об’єм, діагональ паралелепіпеда.",
+          "lesson_url": null,
+          "interactive_type": "model_3d",
+          "cheat_sheet": "## Пряма призма\n- $S_{\\text{біч}} = P_{\\text{осн}} \\cdot h$, де $h$ — бічне ребро.\n- $S_{\\text{повн}} = S_{\\text{біч}} + 2S_{\\text{осн}}$\n- $V = S_{\\text{осн}} \\cdot h$\n\n## Прямокутний паралелепіпед з вимірами $a$, $b$, $c$\n- $V = abc$\n- $S_{\\text{повн}} = 2(ab + bc + ac)$\n- Діагональ: $d^2 = a^2 + b^2 + c^2$\n\n## Куб з ребром $a$\n$V = a^3$, $\\quad S_{\\text{повн}} = 6a^2$, $\\quad d = a\\sqrt3$.\n\n## Площі основ\n- Правильний трикутник зі стороною $a$: $S = \\dfrac{a^2\\sqrt3}{4}$\n- Правильний шестикутник зі стороною $a$: $S = \\dfrac{3a^2\\sqrt3}{2}$"
+        },
+        {
+          "slug": "piramida",
+          "title": "Піраміда",
+          "summary": "Об’єм, бічна поверхня правильної піраміди, апофема та висота.",
+          "lesson_url": null,
+          "interactive_type": "model_3d",
+          "cheat_sheet": "## Будь-яка піраміда\n- $V = \\dfrac{1}{3} S_{\\text{осн}} \\cdot h$\n- $S_{\\text{повн}} = S_{\\text{біч}} + S_{\\text{осн}}$\n\n## Правильна піраміда\nОснова — правильний многокутник, а висота проходить через центр основи.\n- **Апофема** $l$ — висота бічної грані.\n- $S_{\\text{біч}} = \\dfrac{1}{2} P_{\\text{осн}} \\cdot l$\n- Якщо всі бічні ребра рівні, вершина проєктується в центр описаного кола основи; якщо всі бічні грані однаково нахилені до основи — у центр вписаного кола.\n\n## Правильна чотирикутна піраміда (сторона основи $a$)\n- Радіус вписаного кола основи $r = \\dfrac{a}{2}$, тому $l^2 = h^2 + r^2$.\n- Половина діагоналі основи $R = \\dfrac{a\\sqrt2}{2}$, тому бічне ребро $b^2 = h^2 + R^2$."
+        },
+        {
+          "slug": "tila-obertannia",
+          "title": "Тіла обертання",
+          "summary": "Циліндр, конус і куля: поверхні, об’єми, перерізи.",
+          "lesson_url": null,
+          "interactive_type": "model_3d",
+          "cheat_sheet": "## Формули\n| Тіло | Площа поверхні | Об’єм |\n|---|---|---|\n| Циліндр (радіус $r$, висота $h$) | $S_{\\text{біч}} = 2\\pi r h$ | $V = \\pi r^2 h$ |\n| Конус (радіус $r$, висота $h$, твірна $l$) | $S_{\\text{біч}} = \\pi r l$ | $V = \\dfrac{1}{3} \\pi r^2 h$ |\n| Куля (радіус $R$) | $S_{\\text{сфери}} = 4\\pi R^2$ | $V = \\dfrac{4}{3} \\pi R^3$ |\n\n## Корисно пам’ятати\n- Повна поверхня циліндра: $S = 2\\pi r h + 2\\pi r^2$; конуса: $S = \\pi r l + \\pi r^2$.\n- У конусі $l^2 = r^2 + h^2$.\n- Осьовий переріз циліндра — прямокутник зі сторонами $2r$ і $h$; конуса — рівнобедрений трикутник з основою $2r$.\n- Переріз кулі площиною — круг радіуса $r$, де $r^2 = R^2 - d^2$, а $d$ — відстань від центра кулі до площини."
+        }
+      ],
+      "tasks": [
+        {
+          "key": "s-perpendicular",
+          "subtopic": "priami-i-ploshchyny",
+          "type": "single_choice",
+          "prompt": "З точки $A$ до площини проведено перпендикуляр $AO$ і похилу $AB$. Знайдіть довжину похилої, якщо $AO = 6$, $OB = 8$.",
+          "options": [
+            "$7$",
+            "$10$",
+            "$12$",
+            "$14$",
+            "$28$"
+          ],
+          "answer": 1,
+          "hint": "Перпендикуляр, похила та її проєкція утворюють прямокутний трикутник з гіпотенузою $AB$.",
+          "explanation": "$AB^2 = AO^2 + OB^2 = 36 + 64 = 100$, отже $AB = 10$."
+        },
+        {
+          "key": "s-box-volume",
+          "subtopic": "pryzma",
+          "type": "single_choice",
+          "prompt": "Знайдіть об’єм прямокутного паралелепіпеда з вимірами $2$ см, $3$ см і $5$ см.",
+          "options": [
+            "$10$ см³",
+            "$15$ см³",
+            "$30$ см³",
+            "$31$ см³",
+            "$62$ см³"
+          ],
+          "answer": 2,
+          "hint": "Об’єм прямокутного паралелепіпеда дорівнює добутку трьох його вимірів: $V = abc$.",
+          "explanation": "$V = 2 \\cdot 3 \\cdot 5 = 30$ см³."
+        },
+        {
+          "key": "s-cube-diagonal",
+          "subtopic": "pryzma",
+          "type": "single_choice",
+          "prompt": "Знайдіть діагональ куба з ребром $4$.",
+          "options": [
+            "$4\\sqrt2$",
+            "$4\\sqrt3$",
+            "$8$",
+            "$12$",
+            "$16$"
+          ],
+          "answer": 1,
+          "hint": "Для прямокутного паралелепіпеда $d^2 = a^2 + b^2 + c^2$, а в кубі всі ребра рівні.",
+          "explanation": "$d^2 = 3 \\cdot 4^2 = 48$, тому $d = \\sqrt{48} = 4\\sqrt3$."
+        },
+        {
+          "key": "s-pyramid-volume",
+          "subtopic": "piramida",
+          "type": "single_choice",
+          "prompt": "Основа піраміди — квадрат зі стороною $6$, висота піраміди дорівнює $4$. Знайдіть об’єм піраміди.",
+          "options": [
+            "$16$",
+            "$24$",
+            "$36$",
+            "$48$",
+            "$144$"
+          ],
+          "answer": 3,
+          "hint": "$V = \\dfrac{1}{3} S_{\\text{осн}} \\cdot h$; не забудьте множник $\\dfrac{1}{3}$.",
+          "explanation": "$S_{\\text{осн}} = 6^2 = 36$, $V = \\dfrac{1}{3} \\cdot 36 \\cdot 4 = 48$."
+        },
+        {
+          "key": "s-pyramid-lateral",
+          "subtopic": "piramida",
+          "type": "single_choice",
+          "prompt": "Сторона основи правильної чотирикутної піраміди дорівнює $6$, а апофема — $5$. Знайдіть площу бічної поверхні піраміди.",
+          "options": [
+            "$30$",
+            "$48$",
+            "$60$",
+            "$96$",
+            "$120$"
+          ],
+          "answer": 2,
+          "hint": "Для правильної піраміди $S_{\\text{біч}} = \\dfrac{1}{2} P_{\\text{осн}} \\cdot l$, де $l$ — апофема.",
+          "explanation": "$P_{\\text{осн}} = 4 \\cdot 6 = 24$, $S_{\\text{біч}} = \\dfrac{1}{2} \\cdot 24 \\cdot 5 = 60$."
+        },
+        {
+          "key": "s-cylinder-volume",
+          "subtopic": "tila-obertannia",
+          "type": "single_choice",
+          "prompt": "Знайдіть об’єм циліндра, радіус основи якого дорівнює $3$, а висота — $4$.",
+          "options": [
+            "$9\\pi$",
+            "$12\\pi$",
+            "$18\\pi$",
+            "$24\\pi$",
+            "$36\\pi$"
+          ],
+          "answer": 4,
+          "hint": "Об’єм циліндра: $V = \\pi r^2 h$.",
+          "explanation": "$V = \\pi \\cdot 3^2 \\cdot 4 = 36\\pi$."
+        },
+        {
+          "key": "s-volumes",
+          "subtopic": "tila-obertannia",
+          "type": "matching",
+          "prompt": "Установіть відповідність між тілом (1–3) та його об’ємом (А–Д).",
+          "options": {
+            "left": [
+              "куб з ребром $3$",
+              "конус з радіусом основи $3$ і висотою $3$",
+              "куля радіуса $3$"
+            ],
+            "right": [
+              "$9\\pi$",
+              "$27$",
+              "$36\\pi$",
+              "$27\\pi$",
+              "$9$"
+            ]
+          },
+          "answer": [
+            1,
+            0,
+            2
+          ],
+          "hint": "$V_{\\text{куба}} = a^3$, $\\quad V_{\\text{конуса}} = \\dfrac{1}{3}\\pi r^2 h$, $\\quad V_{\\text{кулі}} = \\dfrac{4}{3}\\pi R^3$.",
+          "explanation": "1 — Б: $3^3 = 27$. 2 — А: $\\dfrac{1}{3}\\pi \\cdot 9 \\cdot 3 = 9\\pi$. 3 — В: $\\dfrac{4}{3}\\pi \\cdot 27 = 36\\pi$."
+        },
+        {
+          "key": "s-cone-height",
+          "subtopic": "tila-obertannia",
+          "type": "short_answer",
+          "prompt": "Твірна конуса дорівнює $13$, а радіус основи — $5$. Знайдіть висоту конуса.",
+          "options": null,
+          "answer": "12",
+          "hint": "Висота, радіус основи і твірна конуса утворюють прямокутний трикутник: $l^2 = r^2 + h^2$.",
+          "explanation": "$h^2 = 13^2 - 5^2 = 169 - 25 = 144$, отже $h = 12$."
+        },
+        {
+          "key": "s-sphere-section",
+          "subtopic": "tila-obertannia",
+          "type": "short_answer",
+          "prompt": "Площина перетинає кулю радіуса $10$ на відстані $6$ від її центра. Знайдіть площу перерізу. У відповіді запишіть значення $\\dfrac{S}{\\pi}$.",
+          "options": null,
+          "answer": "64",
+          "hint": "Переріз кулі площиною — круг радіуса $r$, де $r^2 = R^2 - d^2$.",
+          "explanation": "$r^2 = 10^2 - 6^2 = 64$, $S = \\pi r^2 = 64\\pi$, тому $\\dfrac{S}{\\pi} = 64$."
+        }
+      ]
+    }
+  ]
+}

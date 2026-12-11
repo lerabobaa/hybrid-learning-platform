@@ -4,15 +4,19 @@ Laravel 13 + Livewire 4 application with two separate areas:
 
 | Area | URL | Who |
 | --- | --- | --- |
-| Student area | `/login`, `/register`, `/dashboard`, `/subjects/{subject}`, `/account` | Students sign up themselves |
-| Admin panel | `/admin/login`, `/admin`, `/admin/students`, `/admin/subjects`, `/admin/settings`, `/admin/accounts` | Administrators |
+| Student area | `/login`, `/register`, `/dashboard`, `/subjects/{subject}`, `/lessons`, `/account` | Students sign up themselves |
+| Admin panel | `/admin/login`, `/admin`, `/admin/students`, `/admin/subjects`, `/admin/lessons`, `/admin/results`, `/admin/settings`, `/admin/accounts` | Administrators |
 
 ## What's included
 
 **Students**
 - Registration and login (rate limited: 5 failed attempts per email + IP per minute)
 - Subject catalog (`/dashboard`) with details and enrollment. Each enrolled subject shows an empty plan with the student's start date.
-- Account page — update name/email and change password
+- Account page — update name/email, change password, and see MATH AI progress by topic
+- Lessons (`/lessons`, MATH AI) — three math topics (Функції, Тригонометрія, Стереометрія). Each subtopic page has a
+  cheat sheet (Markdown + LaTeX rendered with KaTeX), a link to the online lesson, and a placeholder for a future interactive.
+  Each topic ends with an НМТ-format test: choose 1 of 5 (1 point), matching 3×5 (1 point per pair), short numeric answer
+  (2 points). A wrong answer reveals a hint and allows one more try; points count for the first try only.
 
 **Administrators**
 - Separate login page at `/admin/login`, separate `admin` auth guard and `admins` table
@@ -20,6 +24,9 @@ Laravel 13 + Livewire 4 application with two separate areas:
 - Dashboard with registration stats and the latest students
 - Students list with search and pagination
 - Subject creation with a title, a short description, and an uploaded PNG, JPEG, or WebP icon up to 2 MB
+- Lessons (`/admin/lessons`) — edit topics, create/edit/delete subtopics (cheat sheet with live preview, lesson link,
+  planned interactive) and test tasks of all three formats
+- Test results (`/admin/results`) — best score per topic for every registered student, with each attempt's answers
 - Personal settings for editing the signed-in administrator’s name, sign-in email, and password
 - Administrator list with account creation, profile editing, and password changes
 - Create the first administrator from the console:
@@ -28,6 +35,17 @@ Laravel 13 + Livewire 4 application with two separate areas:
 php artisan admin:create
 # or non-interactively (note: the password will end up in your shell history)
 php artisan admin:create --name="Jane Admin" --email=jane@example.com --password=...
+```
+
+## MATH AI content
+
+Topics, subtopics and test tasks are loaded from `database/seeders/data/mathai/curriculum.json` by `MathAiSeeder`
+(also called from `DatabaseSeeder`). The seeder only adds missing topics, subtopics and tasks, so it is safe to run
+on a live database and never overwrites edits made in the admin panel. Deployment runs only migrations, so load the
+content once per environment:
+
+```bash
+php artisan db:seed --class=MathAiSeeder --force
 ```
 
 ## Requirements
@@ -75,7 +93,7 @@ php artisan key:generate
 # Create the database configured in .env (DB_DATABASE=hybrid_learning by default), then:
 php artisan migrate
 php artisan storage:link
-php artisan db:seed          # optional: 25 demo students (student@example.com / password)
+php artisan db:seed          # 25 demo students (student@example.com / password) + MATH AI content
 php artisan admin:create
 
 npm install
@@ -105,6 +123,11 @@ app/Http/Controllers/Admin/SubjectController.php
 app/Http/Controllers/Student/SubjectController.php
 app/Livewire/Student/                     subject catalog + account pages
 app/Livewire/Admin/                       admin login, dashboard, students
+app/Livewire/Admin/MathAi/                admin lessons editor and test results
+app/Livewire/Student/MathAi/              lessons: topics, subtopics, НМТ topic test
+app/Models/MathAi/                        MATH AI models (tables prefixed mathai_)
+app/Support/MathAi/                       Markdown + LaTeX renderer, student progress
+database/seeders/MathAiSeeder.php         loads database/seeders/data/mathai/curriculum.json
 app/Livewire/Concerns/AttemptsLogin.php   shared, rate-limited login logic
 app/Models/Admin.php                      administrator model (guard: admin)
 resources/views/layouts/                  guest, app (students) and admin layouts

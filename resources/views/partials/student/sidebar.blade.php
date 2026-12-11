@@ -12,6 +12,7 @@
     @else
         <nav class="grid gap-1" aria-label="Навігація">
             <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="book">Предмети</x-nav-link>
+            <x-nav-link :href="route('lessons')" :active="request()->routeIs('lessons', 'lessons.*')" icon="plan">Уроки</x-nav-link>
         </nav>
     @endisset
 

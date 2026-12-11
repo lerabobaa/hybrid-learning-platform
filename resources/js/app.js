@@ -6,6 +6,7 @@ import { mountSkillTagsEditor } from './skill-tags-editor.js';
 import { mountSubjectPlanOrder } from './subject-plan-order.js';
 import { mountTestBank } from './test-bank.js';
 import { mountTestPlayer } from './test-player.js';
+import './mathai.js';
 
 const mountedOrderLists = new WeakSet();
 
